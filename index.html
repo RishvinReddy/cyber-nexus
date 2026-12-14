@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cyber Nexus Club digital presence and growth plan: website, membership applications, achievements, events, SEO and LinkedIn.">
+<title>Cyber Nexus | Digital Presence & Growth Plan</title>
+<style>
+:root{
+  --ink:#17212b;--muted:#5b6773;--line:#dce3e8;--paper:#ffffff;--wash:#f3f6f8;
+  --navy:#102a43;--blue:#176b87;--teal:#2b8a8a;--gold:#b88635;--soft:#eaf2f5;
+  --shadow:0 12px 34px rgba(16,42,67,.08);--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9eef1;color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:1120px;margin:28px auto;background:var(--paper);box-shadow:var(--shadow)}
+.hero{padding:58px 64px 48px;background:linear-gradient(125deg,#102a43,#174e67 72%,#2b7378);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-85px;top:-105px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b9d7df;font-weight:750}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 14px;max-width:760px}
+.hero p{max-width:700px;color:#e0edf1;font-size:17px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.pill{border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:99px;font-size:12px;color:#eaf4f6}
+.cover-note{margin-top:28px;color:#c6dce3;font-size:12px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0}
+nav{padding:30px 22px;background:#f6f8f9;border-right:1px solid var(--line);align-self:stretch}
+nav .nav-title{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7b8791;font-weight:800;margin:0 0 12px}
+nav a{display:block;padding:7px 9px;margin:2px 0;border-radius:7px;color:#43515d;font-size:12px}
+nav a:hover{background:#e7eff2;text-decoration:none;color:var(--navy)}
+main{padding:36px 52px 70px;min-width:0}
+section{padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--line);scroll-margin-top:18px}
+section:last-child{border-bottom:0}
+.kicker{color:var(--teal);font-size:10px;text-transform:uppercase;letter-spacing:.18em;font-weight:800}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.025em;margin:7px 0 16px;color:var(--navy)}
+h3{font-size:17px;margin:23px 0 8px;color:var(--navy)}
+h4{font-size:14px;margin:15px 0 5px;color:var(--navy)}
+p{margin:8px 0 12px}
+.lead{font-size:17px;color:#3e4c57}
+.small{font-size:12px;color:var(--muted)}
+.callout{padding:16px 18px;border-left:3px solid var(--teal);background:#f0f6f7;border-radius:0 10px 10px 0;margin:18px 0}
+.warning{border-left-color:var(--gold);background:#fbf7ef}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}
+.card strong{display:block;color:var(--navy);margin-bottom:4px}
+.card p{font-size:13px;color:var(--muted);margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:13px}
+th{text-align:left;background:#eff4f6;color:#304655;font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+th,td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+td{color:#394751}
+ul,ol{padding-left:21px;margin:8px 0 14px}
+li{margin:4px 0}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed #e4e9ec}
+.checklist input{position:absolute;left:2px;top:12px;width:15px;height:15px;accent-color:var(--teal)}
+.diagram{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fbfcfd;margin:17px 0;overflow-x:auto}
+.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;min-width:600px}
+.node{flex:1;min-width:110px;text-align:center;border:1px solid #b8cbd3;border-radius:10px;background:#fff;padding:12px 8px;font-size:12px;color:#304653}
+.node b{display:block;color:var(--navy);font-size:13px;margin-bottom:3px}
+.arrow{align-self:center;color:var(--teal);font-size:20px;font-weight:800}
+.stack{display:flex;flex-direction:column;gap:8px;max-width:680px;margin:auto}
+.stack .node{width:100%;flex:auto}
+.stack .arrow{align-self:center;transform:rotate(90deg)}
+.phase{display:grid;grid-template-columns:105px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #e9eef0}
+.phase:last-child{border-bottom:0}
+.phase-no{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:.08em}
+.phase h4{margin:0 0 4px}
+.phase p{margin:0;color:var(--muted);font-size:13px}
+.tag{display:inline-block;background:#edf4f6;color:#31586a;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:750;margin:2px}
+.metric{font-size:25px;font-weight:800;color:var(--navy);letter-spacing:-.04em}
+.metric-label{font-size:11px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.metric-box{background:#f5f8f9;border:1px solid var(--line);border-radius:10px;padding:12px}
+.footer{background:#102a43;color:#d7e5ea;padding:25px 64px;font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){.page{margin:0}.layout{display:block}nav{border-right:0;border-bottom:1px solid var(--line);padding:18px 22px;display:grid;grid-template-columns:repeat(2,1fr)}nav .nav-title{grid-column:1/-1}main{padding:28px 22px 45px}.hero{padding:42px 25px}.footer{padding:22px 25px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.phase{grid-template-columns:1fr;gap:3px}nav{grid-template-columns:1fr 1fr}h2{font-size:24px}}
+@media print{
+ body{background:#fff;font-size:11pt}.page{margin:0;max-width:none;box-shadow:none}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ nav{display:none}.layout{display:block}main{padding:25px 35px}.hero{padding:35px 40px}
+ section{break-inside:avoid}.card,.diagram,table{break-inside:avoid}
+ a{color:inherit;text-decoration:none}.checklist input{print-color-adjust:exact}
+ .footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <div class="eyebrow">Cyber Nexus · Club Development Plan</div>
+  <h1>Digital Presence<br>& Growth Plan</h1>
+  <p>A coordinated plan to establish the club website, streamline member applications, document achievements, promote events, strengthen search visibility and complete the LinkedIn presence.</p>
+  <div class="hero-meta">
+    <span class="pill">Planning document · v1.0</span>
+    <span class="pill">Prepared: 14 December 2026</span>
+    <span class="pill">Website + Membership + Communications</span>
+  </div>
+  <div class="cover-note">Working strategy document · Items marked “confirm” require approval or verified club information.</div>
+</header>
+<div class="layout">
+<nav aria-label="Report contents">
+  <div class="nav-title">Contents</div>
+  <a href="#overview">01 · Executive summary</a>
+  <a href="#outcomes">02 · Outcomes & principles</a>
+  <a href="#website">03 · Website structure</a>
+  <a href="#applications">04 · Member applications</a>
+  <a href="#achievements">05 · Achievements</a>
+  <a href="#events">06 · Events</a>
+  <a href="#seo">07 · SEO plan</a>
+  <a href="#linkedin">08 · LinkedIn plan</a>
+  <a href="#operations">09 · Ownership</a>
+  <a href="#technology">10 · Technology & security</a>
+  <a href="#roadmap">11 · Delivery roadmap</a>
+  <a href="#measurement">12 · KPIs & review</a>
+  <a href="#launch">13 · Launch checklist</a>
+  <a href="#decisions">14 · Decisions required</a>
+  <a href="#appendix">Appendix · Current roster</a>
+</nav>
+<main>
+<section id="overview">
+  <div class="kicker">01 · Direction</div>
+  <h2>Executive summary</h2>
+  <p class="lead">Cyber Nexus should operate a single, credible digital presence that explains the club, demonstrates its work, attracts suitable applicants and makes participation easy.</p>
+  <p>The recommended approach is to build a responsive club website as the primary source of truth, connect it to a structured membership application workflow, and use LinkedIn as the public-facing channel for achievements, event communication and community credibility.</p>
+  <div class="grid">
+    <div class="card"><strong>Website</strong><p>Club identity, focus areas, team, events, achievements, resources and contact information.</p></div>
+    <div class="card"><strong>Membership</strong><p>Clear application form, transparent selection process, acknowledgement and controlled access to applicant data.</p></div>
+    <div class="card"><strong>Evidence</strong><p>Verified achievements, event records, project showcases, photographs and measurable outcomes.</p></div>
+    <div class="card"><strong>Discovery</strong><p>Technical SEO, search-friendly content, consistent branding and a complete LinkedIn page.</p></div>
+  </div>
+  <div class="callout"><b>Recommended operating model:</b> the website is the canonical record; LinkedIn distributes approved updates and sends people back to the website for full details and applications.</div>
+</section>
+
+<section id="outcomes">
+  <div class="kicker">02 · Objectives</div>
+  <h2>Target outcomes & design principles</h2>
+  <h3>Target outcomes</h3>
+  <ol>
+    <li>Make the club understandable to students, faculty, collaborators and external visitors within one minute.</li>
+    <li>Provide a reliable, mobile-friendly route for prospective members to apply.</li>
+    <li>Show credible evidence of club activity rather than relying on generic promotional claims.</li>
+    <li>Make upcoming and completed events easy to discover.</li>
+    <li>Improve organic search visibility for relevant club and university-related searches.</li>
+    <li>Establish a consistent LinkedIn presence with a practical publishing workflow.</li>
+  </ol>
+  <h3>Principles</h3>
+  <div class="grid">
+    <div class="card"><strong>Accuracy over hype</strong><p>Publish only approved names, dates, results, affiliations and statistics.</p></div>
+    <div class="card"><strong>Accessible by default</strong><p>Readable contrast, keyboard access, descriptive labels, alt text and responsive layouts.</p></div>
+    <div class="card"><strong>Security and privacy</strong><p>Collect only necessary applicant data, restrict access and define retention.</p></div>
+    <div class="card"><strong>Maintainable ownership</strong><p>Each content area has an owner, review date and update process.</p></div>
+  </div>
+</section>
+
+<section id="website">
+  <div class="kicker">03 · Website</div>
+  <h2>Website scope & information architecture</h2>
+  <p>The website should be the club’s official digital home. Keep the navigation short and make the primary actions obvious: understand the club, explore its work, see events and apply.</p>
+  <h3>Recommended sitemap</h3>
+  <div class="diagram">
+    <div class="stack">
+      <div class="node"><b>Home</b>Clear purpose · featured work · next event · Join CTA</div>
+      <div class="arrow">↓</div>
+      <div class="grid" style="margin:0">
+        <div class="node"><b>About</b>Mission · focus areas · faculty / institutional context</div>
+        <div class="node"><b>Team</b>Leadership · functional teams · role descriptions</div>
+        <div class="node"><b>Achievements</b>Competitions · awards · projects · publications</div>
+        <div class="node"><b>Events</b>Upcoming · past events · registration / recap</div>
+        <div class="node"><b>Projects & Research</b>Work showcases · outcomes · resources</div>
+        <div class="node"><b>Join Cyber Nexus</b>Eligibility · application form · process</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node"><b>Contact / Policies</b>Official contact · privacy notice · accessibility</div>
+    </div>
+  </div>
+  <h3>Page requirements</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Required content</th><th>Primary action</th></tr></thead>
+    <tbody>
+      <tr><td>Home</td><td>One-sentence positioning, club focus areas, featured achievement, next event, recent updates.</td><td>Explore / Apply</td></tr>
+      <tr><td>About</td><td>Mission, objectives, activity areas, university context and faculty guidance (after approval).</td><td>Explore activities</td></tr>
+      <tr><td>Team</td><td>Approved names, roles, concise responsibilities and optional approved portraits.</td><td>Contact the club</td></tr>
+      <tr><td>Achievements</td><td>Verified result, event/organiser, date, participants, evidence and short context.</td><td>View evidence</td></tr>
+      <tr><td>Events</td><td>Title, date/time, venue or platform, audience, eligibility, registration and recap.</td><td>Register / Read recap</td></tr>
+      <tr><td>Join</td><td>Eligibility, expectations, application fields, timeline and selection process.</td><td>Submit application</td></tr>
+      <tr><td>Contact</td><td>Official email or approved contact route, social links and response expectations.</td><td>Send enquiry</td></tr>
+    </tbody>
+  </table>
+  <h3>Homepage content order</h3>
+  <ol>
+    <li>Hero: “Cyber Nexus” + approved positioning statement + Apply / Explore buttons.</li>
+    <li>What the club does: concise description and focus areas.</li>
+    <li>Featured achievements: 2–3 strongest verified examples.</li>
+    <li>Upcoming events: next event and clear registration route.</li>
+    <li>Projects, research and learning: real work produced by members.</li>
+    <li>Team snapshot and a final membership call-to-action.</li>
+  </ol>
+  <div class="callout warning"><b>Confirm before publication:</b> official club description, university naming/branding permissions, faculty coordinator details, official contact email, social handles, approved photographs and public-facing member information.</div>
+</section>
+
+<section id="applications">
+  <div class="kicker">04 · Membership workflow</div>
+  <h2>New-member application system</h2>
+  <p>The application form should be simple enough to complete in a few minutes while collecting enough information for a fair and consistent review. Do not ask for passwords, government IDs or unnecessary sensitive information.</p>
+  <h3>Suggested form fields</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Requirement</th><th>Purpose / notes</th></tr></thead>
+    <tbody>
+      <tr><td>Full name</td><td>Required</td><td>Applicant identification.</td></tr>
+      <tr><td>University email</td><td>Required</td><td>Communication and student verification where permitted.</td></tr>
+      <tr><td>Programme / year</td><td>Required</td><td>Understand applicant cohort.</td></tr>
+      <tr><td>Area of interest</td><td>Required</td><td>Cybersecurity, DFIR, networking, development, research, events, outreach or other.</td></tr>
+      <tr><td>Skills / experience</td><td>Optional</td><td>Short text; beginner applicants should remain welcome.</td></tr>
+      <tr><td>Why do you want to join?</td><td>Required</td><td>Short motivation response.</td></tr>
+      <tr><td>Portfolio / GitHub / LinkedIn</td><td>Optional</td><td>Links only; do not make prior experience a barrier.</td></tr>
+      <tr><td>Availability</td><td>Required</td><td>Expected participation and time commitment.</td></tr>
+      <tr><td>Consent</td><td>Required</td><td>Acknowledge privacy notice and permission to contact.</td></tr>
+    </tbody>
+  </table>
+  <h3>Application lifecycle</h3>
+  <div class="diagram">
+    <div class="flow">
+      <div class="node"><b>1 · Apply</b>Form submission</div><div class="arrow">→</div>
+      <div class="node"><b>2 · Acknowledge</b>Confirmation email</div><div class="arrow">→</div>
+      <div class="node"><b>3 · Review</b>Authorised reviewers</div><div class="arrow">→</div>
+      <div class="node"><b>4 · Decision</b>Selected / waitlist / decline</div><div class="arrow">→</div>
+      <div class="node"><b>5 · Onboard</b>Welcome & orientation</div>
+    </div>
+  </div>
+  <h3>Operational requirements</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> Publish eligibility, expectations, selection criteria and approximate response timeline.</li>
+    <li><input type="checkbox"> Display a privacy notice before submission.</li>
+    <li><input type="checkbox"> Validate fields on both client and server.</li>
+    <li><input type="checkbox"> Add spam protection, rate limits and duplicate-submission handling.</li>
+    <li><input type="checkbox"> Send an acknowledgement without exposing reviewer notes.</li>
+    <li><input type="checkbox"> Restrict applicant records to named authorised reviewers.</li>
+    <li><input type="checkbox"> Define retention and deletion rules with the university’s applicable policy.</li>
+    <li><input type="checkbox"> Test the complete flow on mobile and with keyboard-only navigation.</li>
+  </ul>
+  <div class="callout"><b>Fairness:</b> publish the same criteria for all applicants. Evaluate motivation, learning readiness, collaboration and role fit; do not treat an existing portfolio or advanced skills as mandatory unless a specific role requires them.</div>
+</section>
+
+<section id="achievements">
+  <div class="kicker">05 · Proof of work</div>
+  <h2>Achievements & project showcase</h2>
+  <p>Build an evidence-led archive. Each achievement should be independently understandable and verifiable; a photograph alone is not enough context.</p>
+  <h3>Achievement record template</h3>
+  <table>
+    <tbody>
+      <tr><th style="width:25%">Title</th><td>Official event, award, project milestone or recognition name.</td></tr>
+      <tr><th>Category</th><td>Competition · Award · Publication · Project · Certification · Collaboration · Community impact.</td></tr>
+      <tr><th>Date</th><td>Event or award date; use a consistent date format.</td></tr>
+      <tr><th>People</th><td>Approved participant names and their contribution.</td></tr>
+      <tr><th>Outcome</th><td>Exact result, rank, selection or deliverable. Avoid vague superlatives.</td></tr>
+      <tr><th>Evidence</th><td>Official result link, certificate, organiser page, repository or approved media.</td></tr>
+      <tr><th>Summary</th><td>What was done, the challenge and what the club learned.</td></tr>
+    </tbody>
+  </table>
+  <h3>Showcase categories</h3>
+  <div class="grid">
+    <div class="card"><strong>Competitions & hackathons</strong><p>Participation, finalist status, placements and prizes, with evidence.</p></div>
+    <div class="card"><strong>Technical projects</strong><p>Problem, architecture, technologies, security considerations and demonstration.</p></div>
+    <div class="card"><strong>Research & publications</strong><p>Title, authors, venue/status and DOI or official publication link when available.</p></div>
+    <div class="card"><strong>Community impact</strong><p>Workshops, awareness sessions, mentoring, participation and verified reach.</p></div>
+  </div>
+  <p class="small">Editorial rule: distinguish “participated”, “shortlisted”, “finalist”, “runner-up” and “winner”. Obtain permission before publishing individual names, faces, certificates or third-party logos.</p>
+</section>
+
+<section id="events">
+  <div class="kicker">06 · Events</div>
+  <h2>Event publishing & lifecycle</h2>
+  <p>Events should have one canonical website page. Social posts and registration platforms should link to that page so details remain consistent when changes occur.</p>
+  <h3>Event page fields</h3>
+  <ul>
+    <li>Event name, short description, category and organiser.</li>
+    <li>Date, start/end time and timezone; venue or online platform.</li>
+    <li>Audience, eligibility, prerequisites, capacity and registration deadline.</li>
+    <li>Agenda, speakers/facilitators and resources, where confirmed.</li>
+    <li>Registration link and contact route.</li>
+    <li>After the event: recap, approved photographs, resources and outcome.</li>
+  </ul>
+  <h3>Event lifecycle</h3>
+  <div class="diagram">
+    <div class="flow">
+      <div class="node"><b>Plan</b>Goal · audience · owner</div><div class="arrow">→</div>
+      <div class="node"><b>Approve</b>Date · venue · budget</div><div class="arrow">→</div>
+      <div class="node"><b>Publish</b>Website · registration</div><div class="arrow">→</div>
+      <div class="node"><b>Promote</b>LinkedIn · campus channels</div><div class="arrow">→</div>
+      <div class="node"><b>Deliver</b>Attendance · operations</div><div class="arrow">→</div>
+      <div class="node"><b>Document</b>Recap · evidence · feedback</div>
+    </div>
+  </div>
+  <h3>Minimum event communications</h3>
+  <ol>
+    <li>Announcement: what, who, when, where and why attend.</li>
+    <li>Reminder: deadline, prerequisites and practical instructions.</li>
+    <li>Day-of update: essential logistics only.</li>
+    <li>Recap: what happened, outcomes, thanks and resources.</li>
+  </ol>
+</section>
+
+<section id="seo">
+  <div class="kicker">07 · Search visibility</div>
+  <h2>SEO & discoverability plan</h2>
+  <p>SEO should make the official club information discoverable and understandable. Prioritise accurate content, technical accessibility and a clear site structure before chasing rankings.</p>
+  <h3>Keyword and page mapping</h3>
+  <table>
+    <thead><tr><th>Search intent</th><th>Target page</th><th>Content direction</th></tr></thead>
+    <tbody>
+      <tr><td>Cyber Nexus club / Cyber Nexus university</td><td>Home / About</td><td>Official club name, institution context and purpose.</td></tr>
+      <tr><td>Cybersecurity club at [university]</td><td>About</td><td>Verified activities, focus areas and membership context.</td></tr>
+      <tr><td>Cybersecurity events / workshops at [university]</td><td>Events</td><td>Individual event pages with dates and useful recaps.</td></tr>
+      <tr><td>Cybersecurity projects by students</td><td>Projects / Achievements</td><td>Original project summaries and evidence.</td></tr>
+      <tr><td>Join cybersecurity club / student club membership</td><td>Join</td><td>Eligibility, process, expectations and application route.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Replace bracketed institution references only after confirming the exact official institution name and permitted wording. Do not imply university endorsement beyond what has been approved.</p>
+  <h3>Technical SEO checklist</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> Use descriptive page titles and unique meta descriptions.</li>
+    <li><input type="checkbox"> Use one clear H1 per page and logical H2/H3 structure.</li>
+    <li><input type="checkbox"> Use clean, stable URLs (for example: /about, /events/event-name, /achievements/achievement-name).</li>
+    <li><input type="checkbox"> Generate and submit XML sitemap; configure robots.txt correctly.</li>
+    <li><input type="checkbox"> Set canonical URLs and avoid duplicate indexable pages.</li>
+    <li><input type="checkbox"> Add Open Graph metadata for readable social previews.</li>
+    <li><input type="checkbox"> Add descriptive image alt text and compress images.</li>
+    <li><input type="checkbox"> Ensure HTTPS, mobile usability and good Core Web Vitals.</li>
+    <li><input type="checkbox"> Add appropriate structured data only where the page content supports it.</li>
+    <li><input type="checkbox"> Connect Google Search Console and an approved analytics solution.</li>
+    <li><input type="checkbox"> Check broken links, 404 handling, redirects and indexing after launch.</li>
+  </ul>
+  <h3>Content SEO checklist</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> Write original About, event, project and achievement content.</li>
+    <li><input type="checkbox"> Include relevant search phrases naturally; avoid keyword stuffing.</li>
+    <li><input type="checkbox"> Link related events, projects, achievements and membership pages internally.</li>
+    <li><input type="checkbox"> Keep dates, names, event status and contact details current.</li>
+    <li><input type="checkbox"> Seek legitimate links from university pages, event partners and collaborators where appropriate.</li>
+  </ul>
+  <div class="callout warning"><b>SEO is not instant:</b> indexing and ranking changes take time and cannot be guaranteed. Avoid paid backlinks, fabricated reviews, doorway pages and keyword-stuffed content.</div>
+</section>
+
+<section id="linkedin">
+  <div class="kicker">08 · LinkedIn</div>
+  <h2>LinkedIn page completion & content plan</h2>
+  <p>LinkedIn should communicate credibility and activity consistently. The page must use the official club name, approved visual identity and accurate institutional association.</p>
+  <h3>Page setup checklist</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> Confirm whether an existing official page exists; avoid creating duplicate pages.</li>
+    <li><input type="checkbox"> Confirm page name, public URL/handle and page ownership by authorised club representatives.</li>
+    <li><input type="checkbox"> Add approved logo and cover banner with consistent dimensions and readable design.</li>
+    <li><input type="checkbox"> Write a concise tagline describing the club accurately.</li>
+    <li><input type="checkbox"> Complete About section: mission, focus areas, activities and membership route.</li>
+    <li><input type="checkbox"> Add official website, location, institution association and contact details where approved.</li>
+    <li><input type="checkbox"> Assign at least two trusted page administrators and document access handover.</li>
+    <li><input type="checkbox"> Add a clear website / membership CTA and verify all links.</li>
+    <li><input type="checkbox"> Publish an introductory post and pin/feature the most useful post if the page supports it.</li>
+  </ul>
+  <h3>Recommended content pillars</h3>
+  <table>
+    <thead><tr><th>Pillar</th><th>Example topics</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Club identity</td><td>Mission, focus areas, team introductions, membership information.</td><td>Explain who the club is.</td></tr>
+      <tr><td>Technical learning</td><td>Workshop notes, security concepts, project breakdowns, learning resources.</td><td>Demonstrate technical substance.</td></tr>
+      <tr><td>Achievements</td><td>Verified results, project milestones, publications and recognitions.</td><td>Build trust through evidence.</td></tr>
+      <tr><td>Events</td><td>Announcements, speaker introductions, reminders and event recaps.</td><td>Drive participation.</td></tr>
+      <tr><td>Member community</td><td>Member contributions, team milestones and onboarding updates.</td><td>Recognise participation.</td></tr>
+    </tbody>
+  </table>
+  <h3>Practical publishing cadence</h3>
+  <div class="grid">
+    <div class="card"><strong>Baseline: 1 post per week</strong><p>Maintain a sustainable rhythm; prioritise useful and accurate updates over volume.</p></div>
+    <div class="card"><strong>Event weeks: 2–3 posts</strong><p>Announcement, reminder and recap, adjusted to the event schedule.</p></div>
+    <div class="card"><strong>Monthly review</strong><p>Review reach, engagement, clicks, follower growth and questions received.</p></div>
+    <div class="card"><strong>Approval workflow</strong><p>Draft → fact-check → image/permission check → authorised approval → publish → archive.</p></div>
+  </div>
+  <h3>First six posts to prepare</h3>
+  <ol>
+    <li>Official introduction: what Cyber Nexus is and what it aims to do.</li>
+    <li>Focus areas: the club’s confirmed technical and community activities.</li>
+    <li>Meet the team: approved leadership and functional roles.</li>
+    <li>Achievement spotlight: one verified result with supporting evidence.</li>
+    <li>Event announcement: next confirmed event with registration details.</li>
+    <li>Membership announcement: eligibility, expectations and website application link.</li>
+  </ol>
+</section>
+
+<section id="operations">
+  <div class="kicker">09 · Governance</div>
+  <h2>Ownership & content operations</h2>
+  <p>Roles below are a proposed operating allocation based on the supplied club roster. Final accountability, approvals and access rights should be confirmed by the club leadership.</p>
+  <table>
+    <thead><tr><th>Workstream</th><th>Proposed owner(s)</th><th>Responsibilities</th></tr></thead>
+    <tbody>
+      <tr><td>Overall approval</td><td>Vice President, Secretary</td><td>Priorities, official wording, approvals and coordination.</td></tr>
+      <tr><td>Website & technical</td><td>Technical Lead team</td><td>Architecture, implementation, deployment, security, backups and technical SEO.</td></tr>
+      <tr><td>Content & digital media</td><td>Marketing Lead & Digital Media team</td><td>Brand assets, page copy, visual content, LinkedIn calendar and publishing.</td></tr>
+      <tr><td>Events & operations</td><td>Operational Lead team</td><td>Event details, schedules, logistics, registrations and post-event information.</td></tr>
+      <tr><td>Outreach</td><td>Outreach Lead team</td><td>Campus communication, collaborations, applicant queries and promotion.</td></tr>
+      <tr><td>Training & research</td><td>Training and Research team</td><td>Technical content, learning resources, project summaries and research updates.</td></tr>
+      <tr><td>Budget & expenditure</td><td>Treasurer / Co-Treasurer</td><td>Hosting, domain, event and approved promotional expenditure tracking.</td></tr>
+      <tr><td>Records & coordination</td><td>Secretary / Co-Secretary</td><td>Meeting decisions, records, deadlines and handovers.</td></tr>
+    </tbody>
+  </table>
+  <h3>Content governance rules</h3>
+  <ul>
+    <li>Every public item has a named drafter, reviewer and approver.</li>
+    <li>Use a shared content register with status: Draft → Review → Approved → Published → Archived.</li>
+    <li>Store original media and evidence in an access-controlled club repository.</li>
+    <li>Review website team details and contact information at each leadership transition.</li>
+    <li>Remove access promptly when a member leaves an administrative role.</li>
+  </ul>
+</section>
+
+<section id="technology">
+  <div class="kicker">10 · Implementation</div>
+  <h2>Technology, security & privacy</h2>
+  <p>Choose technology based on the team’s ability to maintain it. A static-first site with a small, well-protected application backend is sufficient for the initial release; avoid building a complex member portal before there is a proven need.</p>
+  <h3>Suggested architecture</h3>
+  <div class="diagram">
+    <div class="stack">
+      <div class="node"><b>Visitor</b>Mobile / desktop browser</div>
+      <div class="arrow">↓</div>
+      <div class="node"><b>Public website</b>Responsive pages · SEO metadata · event and achievement content</div>
+      <div class="arrow">↓</div>
+      <div class="node"><b>Application endpoint</b>Server-side validation · rate limiting · spam controls</div>
+      <div class="arrow">↓</div>
+      <div class="flow">
+        <div class="node"><b>Database</b>Application records</div>
+        <div class="node"><b>Notification</b>Confirmation to applicant</div>
+        <div class="node"><b>Admin review</b>Restricted reviewer access</div>
+      </div>
+    </div>
+  </div>
+  <h3>Technology direction (to confirm)</h3>
+  <table>
+    <thead><tr><th>Layer</th><th>Practical option</th><th>Decision criteria</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend</td><td>Next.js + TypeScript</td><td>SEO support, maintainability, team familiarity.</td></tr>
+      <tr><td>Styling</td><td>Tailwind CSS or CSS modules</td><td>Consistent design system and responsive implementation.</td></tr>
+      <tr><td>Hosting</td><td>Vercel or university-approved hosting</td><td>Ownership, cost, deployment access and institutional policy.</td></tr>
+      <tr><td>Application storage</td><td>Managed PostgreSQL / approved form platform</td><td>Access control, retention, export and auditability.</td></tr>
+      <tr><td>Email</td><td>Approved transactional email provider</td><td>Verified sender domain, deliverability and privacy.</td></tr>
+      <tr><td>Analytics</td><td>Google Search Console + privacy-appropriate analytics</td><td>Search performance and useful engagement measurement.</td></tr>
+    </tbody>
+  </table>
+  <h3>Minimum security baseline</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> Enforce HTTPS and secure production environment variables.</li>
+    <li><input type="checkbox"> Validate and sanitise all submitted input on the server.</li>
+    <li><input type="checkbox"> Apply rate limiting and bot/spam mitigation to the application endpoint.</li>
+    <li><input type="checkbox"> Restrict applicant data to authorised reviewers; use least privilege.</li>
+    <li><input type="checkbox"> Protect admin access with strong authentication and MFA where available.</li>
+    <li><input type="checkbox"> Avoid exposing applicant records, internal notes or admin endpoints publicly.</li>
+    <li><input type="checkbox"> Establish backups, restore testing, dependency updates and incident contacts.</li>
+    <li><input type="checkbox"> Publish a privacy notice and a retention/deletion process approved by the institution.</li>
+    <li><input type="checkbox"> Test accessibility, form errors, duplicate submissions and email failure scenarios.</li>
+  </ul>
+  <div class="callout warning"><b>Data responsibility:</b> confirm the university’s rules for collecting student information, storing it, sending email and using third-party hosting before launch. Do not assume a personal account or personal database is an approved location for club applicant data.</div>
+</section>
+
+<section id="roadmap">
+  <div class="kicker">11 · Execution</div>
+  <h2>Delivery roadmap</h2>
+  <p>Sequence work so that the club can launch a useful minimum version early, then improve it using real usage and feedback. Dates should be assigned after leadership confirms availability and approvals.</p>
+  <div class="phase"><div class="phase-no">PHASE 01</div><div><h4>Confirm the brief</h4><p>Approve club description, audience, official name, brand assets, domain ownership, contact route, privacy constraints and decision-makers.</p><span class="tag">Output: approved brief</span></div></div>
+  <div class="phase"><div class="phase-no">PHASE 02</div><div><h4>Content inventory & design</h4><p>Collect verified achievements, events, team details, project links and photos. Approve sitemap, wireframes and visual system.</p><span class="tag">Output: content pack + design</span></div></div>
+  <div class="phase"><div class="phase-no">PHASE 03</div><div><h4>Build the website MVP</h4><p>Implement Home, About, Team, Achievements, Events, Join and Contact pages with responsive layouts and SEO foundations.</p><span class="tag">Output: staging website</span></div></div>
+  <div class="phase"><div class="phase-no">PHASE 04</div><div><h4>Implement membership workflow</h4><p>Build or configure the application form, server validation, secure storage, acknowledgement and reviewer process.</p><span class="tag">Output: tested application flow</span></div></div>
+  <div class="phase"><div class="phase-no">PHASE 05</div><div><h4>Complete LinkedIn</h4><p>Verify page ownership, complete profile details, create approved visual assets and prepare the first six posts.</p><span class="tag">Output: complete page + content queue</span></div></div>
+  <div class="phase"><div class="phase-no">PHASE 06</div><div><h4>Quality assurance & launch</h4><p>Test functionality, accessibility, SEO, privacy, mobile behaviour, analytics and recovery. Obtain final approval before publishing.</p><span class="tag">Output: production launch</span></div></div>
+  <div class="phase"><div class="phase-no">PHASE 07</div><div><h4>Operate & improve</h4><p>Publish events and achievements, review search performance monthly, refresh content and hand over responsibilities cleanly.</p><span class="tag">Output: ongoing operating rhythm</span></div></div>
+  <h3>Suggested MVP boundary</h3>
+  <p><b>Include in v1:</b> public pages, event and achievement entries, application form, confirmation, basic reviewer workflow, technical SEO and complete LinkedIn page.</p>
+  <p><b>Defer unless a clear need exists:</b> member login portal, internal discussion platform, gamification, complex event ticketing, custom CRM, automated certificates and advanced dashboards.</p>
+</section>
+
+<section id="measurement">
+  <div class="kicker">12 · Measurement</div>
+  <h2>Success metrics & review cadence</h2>
+  <p>Establish a baseline after launch. Set numeric targets only after the first month of real traffic and application data; avoid inventing performance expectations before measurement exists.</p>
+  <div class="metrics">
+    <div class="metric-box"><div class="metric">Reach</div><div class="metric-label">Website users & search impressions</div></div>
+    <div class="metric-box"><div class="metric">Intent</div><div class="metric-label">Join-page visits & form starts</div></div>
+    <div class="metric-box"><div class="metric">Conversion</div><div class="metric-label">Completed valid applications</div></div>
+    <div class="metric-box"><div class="metric">Engagement</div><div class="metric-label">Event registrations & LinkedIn actions</div></div>
+  </div>
+  <table>
+    <thead><tr><th>Area</th><th>Measure</th><th>Review</th></tr></thead>
+    <tbody>
+      <tr><td>Website</td><td>Users, top pages, referral sources, mobile usage, broken links.</td><td>Monthly</td></tr>
+      <tr><td>SEO</td><td>Indexed pages, impressions, clicks, queries, CTR and technical issues.</td><td>Monthly</td></tr>
+      <tr><td>Applications</td><td>Form starts, completion rate, valid submissions, response time.</td><td>Per intake cycle</td></tr>
+      <tr><td>Events</td><td>Registrations, attendance, feedback and recap completion.</td><td>Per event</td></tr>
+      <tr><td>LinkedIn</td><td>Followers, impressions, engagement, website clicks and post performance.</td><td>Monthly</td></tr>
+      <tr><td>Content quality</td><td>Accuracy, freshness, evidence links and approval completion.</td><td>Quarterly</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="launch">
+  <div class="kicker">13 · Release readiness</div>
+  <h2>Master launch checklist</h2>
+  <h3>Governance & content</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> Club mission, description and focus areas approved.</li>
+    <li><input type="checkbox"> Team names and role titles checked against the current official roster.</li>
+    <li><input type="checkbox"> Achievements and event information verified with evidence.</li>
+    <li><input type="checkbox"> Images, logos, names and testimonials approved for public use.</li>
+    <li><input type="checkbox"> Official contact details and escalation owner confirmed.</li>
+  </ul>
+  <h3>Website & applications</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> All pages complete, responsive and proofread.</li>
+    <li><input type="checkbox"> Navigation, CTAs, forms and external links tested.</li>
+    <li><input type="checkbox"> Application data access, notifications and retention tested.</li>
+    <li><input type="checkbox"> Privacy notice, accessibility and security checks completed.</li>
+    <li><input type="checkbox"> Domain, HTTPS, redirects, sitemap and robots.txt verified.</li>
+  </ul>
+  <h3>SEO, analytics & LinkedIn</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> Page titles, descriptions, canonical URLs and social previews checked.</li>
+    <li><input type="checkbox"> Search Console and analytics configured with approved access.</li>
+    <li><input type="checkbox"> LinkedIn page ownership, administrators, logo, banner and About section complete.</li>
+    <li><input type="checkbox"> First six posts drafted, fact-checked and approved.</li>
+    <li><input type="checkbox"> Website and LinkedIn links cross-checked.</li>
+  </ul>
+  <h3>Post-launch</h3>
+  <ul class="checklist">
+    <li><input type="checkbox"> Submit sitemap and monitor indexing.</li>
+    <li><input type="checkbox"> Test one real application end-to-end with authorised reviewers.</li>
+    <li><input type="checkbox"> Publish first event or achievement update when verified.</li>
+    <li><input type="checkbox"> Schedule a 30-day review and assign owners.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <div class="kicker">14 · Approval gates</div>
+  <h2>Decisions required to move into execution</h2>
+  <p>These are the items that cannot safely be assumed. Resolve them with the club leadership and relevant university stakeholders before implementation or public launch.</p>
+  <table>
+    <thead><tr><th>Decision</th><th>Options / question</th><th>Suggested approver</th></tr></thead>
+    <tbody>
+      <tr><td>Official identity</td><td>Exact club name, tagline, mission and approved institutional association?</td><td>Club leadership / faculty coordinator</td></tr>
+      <tr><td>Domain</td><td>Is there an existing domain? Who owns the account and renewal?</td><td>Leadership / technical lead</td></tr>
+      <tr><td>Hosting</td><td>University-approved hosting or independently managed hosting?</td><td>University IT / leadership</td></tr>
+      <tr><td>Applications</td><td>Custom form + database or approved existing form platform?</td><td>Leadership / university IT</td></tr>
+      <tr><td>Data governance</td><td>Who can review applicant data, how long is it retained and how is deletion handled?</td><td>Leadership / university authority</td></tr>
+      <tr><td>LinkedIn</td><td>Does a page already exist? Who are the primary and backup admins?</td><td>President / Vice President / Secretary</td></tr>
+      <tr><td>Content approvals</td><td>Who signs off on achievements, photos, event announcements and public statements?</td><td>Leadership / relevant workstream lead</td></tr>
+      <tr><td>Budget</td><td>Domain, hosting, email and any paid tools: what is approved?</td><td>Treasurer / leadership</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>Immediate next action:</b> hold a short leadership review to approve the identity, domain/hosting direction, application-data policy and content owners. Once those are settled, the technical and content teams can work in parallel.</div>
+</section>
+
+<section id="appendix">
+  <div class="kicker">Appendix · Source roster</div>
+  <h2>Current team structure</h2>
+  <p class="small">Transcribed from the supplied Cyber Nexus members list. Names and spellings should be checked by the Secretary before public publication. The source lists the Operational Lead heading without a named lead title; the individuals below are retained as provided.</p>
+  <table>
+    <thead><tr><th>Role / workstream</th><th>Members listed</th></tr></thead>
+    <tbody>
+      <tr><td>Vice President</td><td>Abhivarnika M</td></tr>
+      <tr><td>Secretary</td><td>Lakshya Bamboli</td></tr>
+      <tr><td>Co-Secretary</td><td>Manikanta Lakshma Reddy</td></tr>
+      <tr><td>Treasurer</td><td>Sparsh Jhunjhunwala</td></tr>
+      <tr><td>Co-Treasurer</td><td>Macha Saikamal</td></tr>
+      <tr><td>Operational Lead team</td><td>Anser; Srimanth Ch; Hansith T</td></tr>
+      <tr><td>Technical Lead team</td><td>Rishvin; Maganti Venkata Vishwaksena</td></tr>
+      <tr><td>Marketing Lead & Digital Media</td><td>Shaik Shahul Parvez; Hansika Nune; Raj Sehan</td></tr>
+      <tr><td>Outreach Lead</td><td>Veekshitha; Vaishnavi Konkimalla</td></tr>
+      <tr><td>Training and Research</td><td>Bhavi Mahnot; Siddeshwar Kasetty; Vindhya Lekhana</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Source: supplied file “members.txt”. <span>Use this roster as a planning reference, not as proof of current appointment or publication consent.</span></p>
+</section>
+</main>
+</div>
+<footer class="footer">
+  <span>CYBER NEXUS · DIGITAL PRESENCE & GROWTH PLAN · v1.0</span>
+  <span>Internal planning draft · Confirm all approvals before public release</span>
+</footer>
+</div>
+</body>
+</html>
