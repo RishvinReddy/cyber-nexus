@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Proposed operating plan for a national-level virtual student hackathon hosted by Woxsen University.">
+<title>National Virtual Hackathon | Proposal & Execution Plan</title>
+<style>
+:root{--ink:#172033;--muted:#5c667a;--line:#dce2ea;--paper:#fff;--wash:#f4f6f9;--navy:#14243b;--blue:#2457a7;--teal:#087f8c;--gold:#b17a22;--green:#27734b;--red:#a33b3b;--shadow:0 8px 28px rgba(20,36,59,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#edf1f5;color:var(--ink);font:15px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#1e559b;text-decoration:none}a:hover{text-decoration:underline}
+.shell{max-width:1220px;margin:26px auto;padding:0 22px 50px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+nav{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+nav .brand{font-weight:800;letter-spacing:.08em;font-size:11px;color:var(--blue);text-transform:uppercase;margin-bottom:4px}
+nav h2{font-size:16px;margin:0 0 14px}
+nav a{display:block;padding:6px 8px;border-radius:6px;color:#39465a;font-size:12.5px}
+nav a:hover{background:var(--wash);text-decoration:none}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.cover{padding:64px 58px 52px;background:linear-gradient(135deg,#10223a,#1c3e67);color:#fff;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-80px;top:-90px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.kicker{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#a9c8f0;font-weight:800}
+.cover h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.04em;max-width:760px;margin:18px 0}
+.cover p{max-width:700px;color:#d9e4f2;font-size:17px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:30px}
+.meta span{border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:6px 12px;font-size:12px;color:#e6eef8}
+.notice{margin:26px 58px 0;padding:13px 16px;border-left:4px solid var(--gold);background:#fff8e9;color:#624c26;border-radius:5px;font-size:13px}
+section{padding:34px 58px;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+section:last-child{border-bottom:0}
+h2{font-size:25px;line-height:1.25;letter-spacing:-.025em;margin:0 0 14px;color:var(--navy)}
+h3{font-size:17px;margin:24px 0 9px;color:var(--navy)}
+h4{font-size:14px;margin:17px 0 7px;color:var(--navy)}
+p{margin:8px 0 12px}.lead{font-size:17px;color:#3c4a60;max-width:850px}
+.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:10px;padding:15px;background:#fff}
+.card h3,.card h4{margin:0 0 6px}.card p{font-size:13px;color:var(--muted);margin:0}
+.stat{font-size:25px;font-weight:800;color:var(--blue);line-height:1.1}
+.pill{display:inline-block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;border-radius:30px;padding:4px 8px;background:#eaf1fb;color:#2457a7;margin-bottom:8px}
+.pill.gold{background:#fff3dc;color:#855a16}.pill.green{background:#e8f5ed;color:#246b45}.pill.gray{background:#edf0f4;color:#586477}
+table{width:100%;border-collapse:collapse;margin:13px 0 19px;font-size:13px}
+th{text-align:left;background:#f0f3f7;color:#26364d;font-weight:750}
+td,th{border:1px solid var(--line);padding:9px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#fbfcfd}
+ul,ol{padding-left:22px;margin:8px 0 14px}li{margin:4px 0}
+.callout{border:1px solid #cbd9eb;background:#f3f7fc;border-radius:9px;padding:14px 16px;margin:14px 0}
+.callout.warn{border-color:#ead7ac;background:#fff9ed}.callout.good{border-color:#c7e3d1;background:#f1faf4}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:18px 0}
+.flow .step{flex:1 1 125px;border:1px solid #cbd5e1;border-radius:8px;padding:12px;text-align:center;background:#f8fafc;font-size:12px;font-weight:700}
+.flow .arrow{align-self:center;color:#8090a4;font-weight:900}
+.diagram{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fbfcfe;margin:16px 0;overflow:auto}
+.diagram svg{width:100%;height:auto;min-width:560px}
+.checklist{list-style:none;padding:0}
+.checklist li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #e1e6ed}
+.checklist input{margin-top:5px;accent-color:var(--blue);width:16px;height:16px;flex:0 0 auto}
+.checklist label{cursor:pointer}
+.placeholder{border:1px dashed #b6c2d2;background:#fafbfd;border-radius:8px;padding:13px 15px;margin:10px 0}
+.placeholder strong{color:#40536e}
+.tag{font-size:11px;color:#5d6a7d;background:#eef1f5;border-radius:4px;padding:2px 6px}
+.role{font-weight:700}.role small{display:block;font-weight:400;color:var(--muted)}
+footer{padding:22px 58px;background:#f7f9fb;color:#647187;font-size:12px}
+.btn{border:0;border-radius:7px;padding:9px 13px;background:#1c4c87;color:white;font-weight:700;cursor:pointer;font-size:12px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
+@media(max-width:900px){.shell{display:block;margin:10px auto;padding:0 10px 25px}nav{position:relative;top:auto;max-height:none;margin-bottom:12px}nav .links{columns:2}.cover{padding:42px 26px}.notice{margin:18px 26px 0}section{padding:27px 26px}footer{padding:20px 26px}}
+@media(max-width:580px){.grid,.grid.three{grid-template-columns:1fr}.cover h1{font-size:35px}.cover p{font-size:15px}table{font-size:12px}td,th{padding:7px}}
+@media print{body{background:#fff;font-size:11px}.shell{display:block;margin:0;padding:0;max-width:none}nav,.actions{display:none!important}main{border:0;box-shadow:none}.cover{padding:40px 45px;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{padding:22px 45px;break-inside:avoid}.notice{margin:18px 45px 0}.card,.callout,.diagram{break-inside:avoid}a{color:inherit;text-decoration:none}footer{padding:18px 45px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav>
+  <div class="brand">Institutional proposal</div>
+  <h2>Contents</h2>
+  <div class="links">
+    <a href="#summary">01 · Executive summary</a><a href="#model">02 · Event model</a>
+    <a href="#platforms">03 · Platforms & systems</a><a href="#registration">04 · Registration</a>
+    <a href="#rules">05 · Rules & eligibility</a><a href="#tracks">06 · Themes & challenges</a>
+    <a href="#mentors">07 · Mentors & allocation</a><a href="#schedule">08 · Event schedule</a>
+    <a href="#submissions">09 · Project submissions</a><a href="#community">10 · Community</a>
+    <a href="#evaluation">11 · Judging & evaluation</a><a href="#publicity">12 · Publicity & SEO</a>
+    <a href="#certificates">13 · Certificates</a><a href="#team">14 · Organising team</a>
+    <a href="#partners">15 · Partners & sponsors</a><a href="#documents">16 · Document register</a>
+    <a href="#risks">17 · Risk & compliance</a><a href="#timeline">18 · Timeline</a>
+    <a href="#kpis">19 · KPIs</a><a href="#decisions">20 · Approval decisions</a>
+    <a href="#checklist">21 · Master checklist</a>
+  </div>
+</nav>
+<main>
+<header class="cover">
+  <div class="kicker">Woxsen University · Proposed national initiative</div>
+  <h1>National-Level<br>Virtual Hackathon</h1>
+  <p>Proposal, operating model and execution framework for a student innovation event with individual and cross-institution team participation.</p>
+  <div class="meta"><span>Fully virtual</span><span>Pan-India participation</span><span>Friday–Sunday format</span><span>Draft for institutional review</span></div>
+</header>
+<div class="notice"><strong>Document status: Proposal / working draft.</strong> All dates, budgets, capacity targets, partnerships, tracks, mentor assignments, judging weights and operational policies are proposed placeholders until approved by the university. No external partnership is represented as confirmed.</div>
+
+<section id="summary">
+<h2>01. Executive summary</h2>
+<p class="lead">This proposal recommends a national-level, fully virtual hackathon hosted by Woxsen University and open to eligible students from colleges and universities across India. Participants may compete individually or in teams, including teams whose members study at different institutions.</p>
+<div class="grid three">
+ <div class="card"><div class="stat">Pan-India</div><p>Open to eligible students across India.</p></div>
+ <div class="card"><div class="stat">1–6</div><p>Individual participation or teams of up to six members.</p></div>
+ <div class="card"><div class="stat">3 days</div><p>Proposed Friday-to-Sunday event format.</p></div>
+</div>
+<h3>Objectives</h3>
+<ul><li>Provide a national platform for student innovation and practical problem-solving.</li><li>Enable collaboration across institutions, disciplines and locations.</li><li>Connect participants with mentors, judges, technology communities and industry partners.</li><li>Evaluate working prototypes, engineering quality, feasibility and communication.</li><li>Build a repeatable event model that can be improved in future editions.</li></ul>
+<div class="callout good"><strong>Core recommendation:</strong> Use one primary hackathon platform for registration/team management, GitHub for source-code submissions, YouTube for demo videos, and a moderated Discord community for participant communication. Maintain an organiser-controlled master register and document repository.</div>
+</section>
+
+<section id="model">
+<h2>02. Event model and participation structure</h2>
+<h3>Proposed event format</h3>
+<table><tr><th>Parameter</th><th>Proposal</th><th>Status</th></tr>
+<tr><td>Host</td><td>Woxsen University, subject to approval</td><td><span class="tag">Approval required</span></td></tr>
+<tr><td>Format</td><td>Fully virtual</td><td>Proposed</td></tr>
+<tr><td>Geographic scope</td><td>Eligible participants across India</td><td>Proposed</td></tr>
+<tr><td>Duration</td><td>Friday evening to Sunday evening</td><td>Proposed</td></tr>
+<tr><td>Participation</td><td>Individual or team</td><td>Proposed</td></tr>
+<tr><td>Team size</td><td>Minimum 1; maximum 6 participants</td><td>Proposed</td></tr>
+<tr><td>Cross-college teams</td><td>Permitted; members may be from different colleges/universities</td><td>Proposed</td></tr>
+<tr><td>Fee</td><td>Free for first edition, subject to approval and budget</td><td>Placeholder</td></tr>
+<tr><td>Target scale</td><td>Initial planning range: 200–300 registrations</td><td>Placeholder</td></tr></table>
+<h3>Participation modes</h3>
+<div class="grid">
+ <div class="card"><span class="pill">Individual</span><h3>Solo participant</h3><p>A student registers independently and submits one project under their own participant profile. A one-person team record can be created for operational consistency.</p></div>
+ <div class="card"><span class="pill">Team</span><h3>Collaborative team</h3><p>Two to six participants work together. One person is designated as team leader and coordinates the official submission.</p></div>
+ <div class="card"><span class="pill">Cross-college</span><h3>Inter-institution team</h3><p>Team members may belong to different colleges, universities, states or academic programmes. Each member must register and provide their own institution details.</p></div>
+ <div class="card"><span class="pill">Open innovation</span><h3>Interdisciplinary team</h3><p>Teams may combine technical and non-technical skills where the selected challenge requires product, design, research or domain expertise.</p></div>
+</div>
+<h3>Team formation and controls</h3>
+<ul><li>Each participant must have a unique registration and participant ID.</li><li>Each team must have a unique team name and team ID.</li><li>One participant may belong to only one competing team in the same edition.</li><li>Cross-college membership is allowed; the registration system must capture the institution of every member separately.</li><li>Team size is capped at six, including the team leader.</li><li>Team formation and member changes close at a published team-lock deadline.</li><li>Solo participants are treated as a team of one for submission, evaluation and certificates.</li><li>After team lock, changes require written approval from the event operations lead.</li></ul>
+<div class="callout"><strong>Operational note:</strong> The selected registration platform must be tested for cross-college team formation, solo registrations, six-member team limits and team changes. If it cannot support the required rules, use a controlled team-formation form and reconcile it with the platform's team record.</div>
+<h3>Where the event takes place</h3>
+<p>The event is online for participants, mentors and judges. Woxsen may designate a campus-based control room for the organising committee, subject to institutional approval. Participants are not required to travel to campus.</p>
+</section>
+
+<section id="platforms">
+<h2>03. Platforms, systems and operational architecture</h2>
+<p>Use established platforms for the first edition. A custom event-management product is not required unless the university later identifies a specific gap.</p>
+<div class="diagram">
+<svg viewBox="0 0 900 500" role="img" aria-label="Hackathon platform architecture diagram">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#71839a"/></marker></defs>
+<rect x="270" y="15" width="360" height="58" rx="10" fill="#eaf1fb" stroke="#7b9ac4"/><text x="450" y="39" text-anchor="middle" font-size="17" font-weight="700" fill="#172033">Official event website</text><text x="450" y="58" text-anchor="middle" font-size="11" fill="#526176">Overview · rules · schedule · FAQs · contacts</text>
+<path d="M450 73 V105" stroke="#71839a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="250" y="108" width="400" height="66" rx="10" fill="#e8f5ed" stroke="#7eae91"/><text x="450" y="134" text-anchor="middle" font-size="17" font-weight="700" fill="#172033">Primary hackathon platform</text><text x="450" y="154" text-anchor="middle" font-size="11" fill="#526176">Registration · participant profiles · teams · event status</text>
+<path d="M450 174 V205 M450 205 H145 V235 M450 205 V235 M450 205 H755 V235" fill="none" stroke="#71839a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="25" y="238" width="240" height="80" rx="9" fill="#f4f6f9" stroke="#b7c2d0"/><text x="145" y="263" text-anchor="middle" font-size="15" font-weight="700" fill="#172033">GitHub</text><text x="145" y="283" text-anchor="middle" font-size="11" fill="#526176">Code · README · releases</text><text x="145" y="300" text-anchor="middle" font-size="11" fill="#526176">Repository link in form</text>
+<rect x="330" y="238" width="240" height="80" rx="9" fill="#f4f6f9" stroke="#b7c2d0"/><text x="450" y="263" text-anchor="middle" font-size="15" font-weight="700" fill="#172033">YouTube</text><text x="450" y="283" text-anchor="middle" font-size="11" fill="#526176">Demo / walkthrough video</text><text x="450" y="300" text-anchor="middle" font-size="11" fill="#526176">Video URL in submission form</text>
+<rect x="635" y="238" width="240" height="80" rx="9" fill="#f4f6f9" stroke="#b7c2d0"/><text x="755" y="263" text-anchor="middle" font-size="15" font-weight="700" fill="#172033">Discord / email</text><text x="755" y="283" text-anchor="middle" font-size="11" fill="#526176">Queries · notices · mentor help</text><text x="755" y="300" text-anchor="middle" font-size="11" fill="#526176">Moderated communication</text>
+<path d="M145 318 V355 H450 M450 318 V355 M755 318 V355 H450 V382" fill="none" stroke="#71839a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="250" y="385" width="400" height="76" rx="10" fill="#fff3dc" stroke="#d2b16f"/><text x="450" y="412" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Organiser master register &amp; evidence archive</text><text x="450" y="434" text-anchor="middle" font-size="11" fill="#526176">Participant · team · mentor · judge · submission · scores · certificates</text><text x="450" y="450" text-anchor="middle" font-size="10" fill="#526176">Restricted access · versioned records · backups</text>
+</svg>
+<p class="small">Conceptual architecture. Final platform integrations, data exports and access permissions must be verified before launch.</p>
+</div>
+<table><tr><th>System</th><th>Proposed tool</th><th>Use</th><th>Decision</th></tr>
+<tr><td>Event listing / registration</td><td>Devfolio or Unstop</td><td>Registration, teams, participant status and possibly submissions/judging</td><td>Choose one primary platform after capability and pricing review</td></tr>
+<tr><td>Additional discovery</td><td>Unstop, StarkSeek or partner channels</td><td>Promote the event to student audiences</td><td>Optional listings; avoid duplicate registration records</td></tr>
+<tr><td>Code hosting</td><td>GitHub</td><td>Repositories, README, source code, issues and releases</td><td>Required project evidence</td></tr>
+<tr><td>Demo video</td><td>YouTube</td><td>Recorded walkthrough and public project showcase</td><td>Required video link; visibility rules to be published</td></tr>
+<tr><td>Community</td><td>Discord</td><td>Announcements, help desk, track channels and mentor sessions</td><td>Recommended primary community</td></tr>
+<tr><td>Live sessions</td><td>Google Meet / Zoom</td><td>Inauguration, workshops, mentor meetings and finalist demos</td><td>University-approved account</td></tr>
+<tr><td>Participant operations</td><td>Google Sheets or controlled database</td><td>Master register, verification, check-in and certificates</td><td>Restricted organiser access</td></tr>
+<tr><td>Partner CRM</td><td>Zoho CRM or controlled tracker</td><td>Sponsors, colleges, mentors, judges and outreach</td><td>Start lightweight; scale only if needed</td></tr>
+<tr><td>Documents</td><td>Google Workspace / approved drive</td><td>Policies, approvals, templates and event evidence</td><td>Role-based access and version control</td></tr></table>
+<h3>Platform selection scorecard — complete before procurement</h3>
+<table><tr><th>Criterion</th><th>Weight placeholder</th><th>Devfolio score</th><th>Unstop score</th><th>Notes / evidence</th></tr>
+<tr><td>Solo and team registration, max six</td><td>20%</td><td>—</td><td>—</td><td>Test team creation and member changes</td></tr>
+<tr><td>Cross-college teams</td><td>15%</td><td>—</td><td>—</td><td>Confirm institution field per member</td></tr>
+<tr><td>Submission links and file handling</td><td>15%</td><td>—</td><td>—</td><td>GitHub and YouTube URL support</td></tr>
+<tr><td>Judging and score exports</td><td>15%</td><td>—</td><td>—</td><td>Multiple judges, rubric and audit trail</td></tr>
+<tr><td>Communication / notifications</td><td>10%</td><td>—</td><td>—</td><td>Email and announcement workflow</td></tr>
+<tr><td>Data export and privacy</td><td>15%</td><td>—</td><td>—</td><td>Data access, retention, deletion, ownership</td></tr>
+<tr><td>Cost and support</td><td>10%</td><td>—</td><td>—</td><td>Written quotation and support SLA</td></tr></table>
+</section>
+
+<section id="registration">
+<h2>04. Registration and participant onboarding</h2>
+<h3>Eligibility — proposed</h3>
+<ul><li>Students enrolled in recognised colleges or universities in India; exact eligible categories to be approved.</li><li>Undergraduate and postgraduate participation may be included.</li><li>Solo entries and teams of two to six are allowed.</li><li>Cross-college and cross-university teams are allowed.</li><li>Each team member must register individually and provide accurate academic details.</li><li>Age restrictions and guardian consent, if relevant, must be decided before launch.</li></ul>
+<h3>Registration form fields</h3>
+<table><tr><th>Form section</th><th>Fields</th><th>Required?</th></tr>
+<tr><td>Participant identity</td><td>Full name, email, contact number, participant ID</td><td>Required</td></tr>
+<tr><td>Academic details</td><td>Institution, programme, degree, year, city, state</td><td>Required</td></tr>
+<tr><td>Professional links</td><td>GitHub, LinkedIn, portfolio</td><td>Optional unless needed for a specific track</td></tr>
+<tr><td>Participation mode</td><td>Individual / team; team name; team leader</td><td>Required</td></tr>
+<tr><td>Team details</td><td>Each member's name, email, institution and participant ID</td><td>Required for teams</td></tr>
+<tr><td>Track preference</td><td>First and second preference</td><td>Proposed</td></tr>
+<tr><td>Skills</td><td>Languages, tools, domain interests and experience</td><td>Optional; useful for mentor allocation</td></tr>
+<tr><td>Consent</td><td>Rulebook, privacy notice, code of conduct and publicity permissions</td><td>Required where applicable</td></tr></table>
+<h3>Registration workflow</h3>
+<div class="flow"><div class="step">1. Discover event</div><div class="arrow">→</div><div class="step">2. Individual registration</div><div class="arrow">→</div><div class="step">3. Create / join team</div><div class="arrow">→</div><div class="step">4. Verify details</div><div class="arrow">→</div><div class="step">5. Confirm &amp; onboard</div></div>
+<h3>Participant status values</h3>
+<p class="small">Use controlled status values in the master register; avoid free-text status labels.</p>
+<table><tr><th>Status</th><th>Meaning</th></tr><tr><td>Registered</td><td>Form submitted; not yet checked</td></tr><tr><td>Verification pending</td><td>Eligibility / duplicate checks underway</td></tr><tr><td>Verified</td><td>Participant accepted</td></tr><tr><td>Team pending</td><td>Participant has not joined / completed a team record</td></tr><tr><td>Confirmed</td><td>Participation and team details locked</td></tr><tr><td>Checked in</td><td>Attendance confirmed at event opening</td></tr><tr><td>Submitted</td><td>Project submission received</td></tr><tr><td>Disqualified / withdrawn</td><td>Reason recorded with authorised approval</td></tr></table>
+</section>
+
+<section id="rules">
+<h2>05. Rules, code of conduct and participant responsibilities</h2>
+<h3>Core competition rules</h3>
+<ol><li>One individual or one team entry per participant.</li><li>Team size must not exceed six members, including the leader.</li><li>Cross-college membership is allowed and must be accurately declared.</li><li>All members must complete individual registration before the team-lock deadline.</li><li>Project work must comply with the published hackathon start and submission rules. The permitted use of pre-existing work must be disclosed.</li><li>Open-source libraries, APIs, frameworks and datasets may be used subject to their licences and attribution requirements.</li><li>AI tools may be used if the team discloses material AI assistance and can explain its implementation.</li><li>Plagiarism, fabricated results, impersonation, unauthorised collaboration and false claims are prohibited.</li><li>Participants must not attack, scan or access systems without explicit authorisation, nor expose real personal or confidential data.</li><li>Organisers may request a technical walkthrough, repository history or evidence of authorship.</li><li>All deadlines use Indian Standard Time (IST).</li><li>Organisers may disqualify a submission for material rule violations after documenting the reason and following the published review process.</li></ol>
+<h3>Intellectual property and publicity</h3>
+<ul><li>Participants retain ownership of their project and code, subject to third-party licences and any clearly disclosed pre-existing obligations.</li><li>The organiser may request a limited, non-exclusive permission to display project title, abstract, screenshots and submitted demo for event reporting and promotion.</li><li>Any sponsor-specific IP condition must be separately disclosed before registration and must not be introduced after participants have started work.</li><li>Participants must not publish confidential sponsor or personal data in repositories, videos or social posts.</li></ul>
+<h3>Code of conduct</h3>
+<ul><li>Respect participants, mentors, judges, volunteers and organisers.</li><li>No harassment, discrimination, threats, spam or disruptive conduct.</li><li>Use official support channels for disputes and complaints.</li><li>Follow platform rules and moderator instructions.</li><li>Report security, privacy or conduct incidents privately to the designated event contact.</li></ul>
+<div class="callout warn"><strong>Approval required:</strong> The university's legal / administration team should review eligibility, consent, privacy, IP, code of conduct, disqualification, prize and grievance clauses before publication.</div>
+</section>
+
+<section id="tracks">
+<h2>06. Hackathon themes, tracks and project ideas</h2>
+<p>Final themes and problem statements are intentionally left open until faculty, industry partners and sponsors confirm the event's direction.</p>
+<div class="placeholder"><strong>THEME PLACEHOLDER — [Insert approved umbrella theme]</strong><br>Define the central challenge, intended impact, target users, scope and what a successful prototype should demonstrate.</div>
+<div class="placeholder"><strong>TRACK PLACEHOLDER A — [Track name]</strong><br>Problem statement(s), constraints, suggested deliverables, datasets / APIs and evaluation emphasis.</div>
+<div class="placeholder"><strong>TRACK PLACEHOLDER B — [Track name]</strong><br>Problem statement(s), constraints, suggested deliverables, datasets / APIs and evaluation emphasis.</div>
+<div class="placeholder"><strong>TRACK PLACEHOLDER C — [Track name]</strong><br>Problem statement(s), constraints, suggested deliverables, datasets / APIs and evaluation emphasis.</div>
+<div class="placeholder"><strong>OPEN INNOVATION — [Scope and boundaries]</strong><br>Allow teams to propose a problem of their choice, subject to eligibility, safety and judging criteria.</div>
+<h3>Problem statement template</h3>
+<table><tr><th>Field</th><th>What must be defined</th></tr><tr><td>Challenge ID and title</td><td>Unique reference and concise name</td></tr><tr><td>Problem context</td><td>Who experiences the problem and why it matters</td></tr><tr><td>Expected outcome</td><td>What the prototype should demonstrate</td></tr><tr><td>Constraints</td><td>Technical, ethical, legal, time or data boundaries</td></tr><tr><td>Suggested resources</td><td>APIs, datasets, tools or documentation; no mandatory stack unless justified</td></tr><tr><td>Evaluation focus</td><td>How judges will assess this challenge</td></tr><tr><td>Challenge owner</td><td>Faculty / sponsor / industry contact</td></tr></table>
+</section>
+
+<section id="mentors">
+<h2>07. Mentor programme and allocation plan</h2>
+<p>Mentors support teams with guidance, clarification and technical direction. They should not build the project for participants, write substantial portions of the solution or influence judging scores for teams they mentor.</p>
+<h3>Mentor pool — placeholders</h3>
+<table><tr><th>Mentor ID</th><th>Name / organisation</th><th>Domain expertise</th><th>Availability</th><th>Assigned track</th><th>Status</th></tr>
+<tr><td>M-001</td><td>[To be confirmed]</td><td>[Cybersecurity / software / product / etc.]</td><td>[Time slots]</td><td>[Track]</td><td>Pending</td></tr>
+<tr><td>M-002</td><td>[To be confirmed]</td><td>[Domain]</td><td>[Time slots]</td><td>[Track]</td><td>Pending</td></tr>
+<tr><td>M-003</td><td>[To be confirmed]</td><td>[Domain]</td><td>[Time slots]</td><td>[Track]</td><td>Pending</td></tr>
+</table>
+<h3>Allocation method</h3>
+<div class="flow"><div class="step">Collect team track &amp; skills</div><div class="arrow">→</div><div class="step">Map mentor expertise</div><div class="arrow">→</div><div class="step">Check capacity &amp; conflicts</div><div class="arrow">→</div><div class="step">Publish office hours</div><div class="arrow">→</div><div class="step">Record sessions</div></div>
+<ul><li>Allocate mentors by track and skill fit, not by institution alone.</li><li>Set a manageable mentor-to-team ratio after the expected number of teams and mentor availability are known.</li><li>Offer scheduled office hours plus a moderated question channel.</li><li>Use a booking or queue system so every team has fair access.</li><li>Record mentor attendance, session topic and follow-up action in an internal log.</li><li>Disclose conflicts of interest; mentors should not score teams they materially advised unless the judging policy explicitly permits and manages that conflict.</li></ul>
+<div class="placeholder"><strong>MENTOR RATIO PLACEHOLDER:</strong> [Set after mentor pool and team count are confirmed.]<br><strong>ALLOCATION CAPACITY:</strong> [Maximum teams per mentor / maximum sessions per time block.]<br><strong>MENTOR SESSION LENGTH:</strong> [e.g. 10–15 minutes; confirm based on capacity.]</div>
+<h3>Mentor evaluation metrics — placeholder framework</h3>
+<p>Collect structured feedback after the event. These metrics assess the mentor programme, not the participants.</p>
+<table><tr><th>Metric</th><th>Suggested measurement</th><th>Target / weight</th></tr>
+<tr><td>Availability</td><td>Scheduled sessions delivered ÷ sessions committed</td><td>[Placeholder]</td></tr>
+<tr><td>Responsiveness</td><td>Median time to first response in assigned channel</td><td>[Placeholder]</td></tr>
+<tr><td>Relevance</td><td>Participant rating of advice relevance (1–5)</td><td>[Placeholder]</td></tr>
+<tr><td>Clarity</td><td>Participant rating of explanation and actionability (1–5)</td><td>[Placeholder]</td></tr>
+<tr><td>Professional conduct</td><td>Code-of-conduct compliance and organiser feedback</td><td>Pass / review</td></tr>
+<tr><td>Coverage</td><td>Teams supported and track coverage</td><td>[Placeholder]</td></tr>
+<tr><td>Overall satisfaction</td><td>Post-event participant survey</td><td>[Placeholder]</td></tr></table>
+<p class="small">Avoid ranking mentors solely by popularity or raw number of questions answered; account for mentor availability, assigned workload and the nature of the support requested.</p>
+</section>
+
+<section id="schedule">
+<h2>08. Proposed event schedule</h2>
+<p>Illustrative Friday-to-Sunday plan. Final times and event duration must be confirmed with the faculty convener, platform partner, judges and mentors.</p>
+<table><tr><th>Day / time (IST)</th><th>Activity</th><th>Owner</th></tr>
+<tr><td>Friday · 5:00 PM</td><td>Inauguration and welcome</td><td>Faculty / event director</td></tr>
+<tr><td>Friday · 5:30 PM</td><td>Rules, platform walkthrough and code of conduct</td><td>Operations / technical team</td></tr>
+<tr><td>Friday · 6:00 PM</td><td>Theme and challenge release; development begins</td><td>Event director</td></tr>
+<tr><td>Friday · 8:00 PM</td><td>Team check-in and technical help desk</td><td>Participant support</td></tr>
+<tr><td>Saturday · 10:00 AM</td><td>Technical workshop / partner session</td><td>Knowledge partner</td></tr>
+<tr><td>Saturday · 12:00 PM</td><td>Mentor office hours</td><td>Mentor coordinator</td></tr>
+<tr><td>Saturday · 2:00 PM</td><td>Progress update / checkpoint</td><td>Operations</td></tr>
+<tr><td>Saturday · 5:00 PM</td><td>Industry interaction / AMA</td><td>Partnership team</td></tr>
+<tr><td>Saturday · 8:00 PM</td><td>Second progress update</td><td>Operations</td></tr>
+<tr><td>Sunday · 9:00 AM</td><td>Final mentor window and submission clinic</td><td>Mentor / technical teams</td></tr>
+<tr><td>Sunday · 12:00 PM</td><td>Submission deadline</td><td>Platform administrator</td></tr>
+<tr><td>Sunday · 1:00 PM</td><td>Eligibility and completeness screening</td><td>Submission desk</td></tr>
+<tr><td>Sunday · 3:00 PM</td><td>Finalist presentations and Q&amp;A</td><td>Judging coordinator</td></tr>
+<tr><td>Sunday · 6:00 PM</td><td>Results, awards and closing</td><td>Faculty / event director</td></tr></table>
+<div class="callout"><strong>Submission cut-off:</strong> The exact deadline, time zone, late-submission policy and platform outage contingency must be published in the rulebook and repeated in the event reminders.</div>
+</section>
+
+<section id="submissions">
+<h2>09. Project submission and evidence requirements</h2>
+<p>Use a structured submission form that collects repository and video URLs. This keeps large source-code files and demo videos on their native platforms while the event system stores a consistent record of each team's submission.</p>
+<h3>A. GitHub repository — required</h3>
+<ul><li>Each team creates one primary GitHub repository for the hackathon project.</li><li>The team must share the repository URL in the official submission form.</li><li>The repository should include source code, a clear README, setup instructions, dependencies, environment-variable example without secrets, architecture overview and licence / attribution details.</li><li>Do not commit passwords, API keys, access tokens, private keys, personal data or confidential datasets.</li><li>Repository visibility must be specified in the rulebook. Recommended default: public repository; if a team has a legitimate confidentiality concern, provide a controlled private-repository review process for judges.</li><li>Use meaningful commit history. Judges may inspect repository activity as supporting evidence, not as a standalone measure of contribution.</li><li>List each team member's contribution in the submission form or README.</li></ul>
+<h3>B. YouTube demo video — required</h3>
+<ul><li>Each team submits one YouTube URL through the official submission form.</li><li>Recommended length: [3–5 minutes — confirm].</li><li>Video should show the problem, solution, working prototype, main workflow, technical highlights and limitations.</li><li>Use a clear title format: <em>[Event Name] | [Project Name] | [Team Name]</em>.</li><li>Add a concise description with project summary, team members, event name, GitHub repository and relevant public links.</li><li>Use captions where practical and ensure the video is accessible to judges.</li><li>Recommended visibility: Public for showcase and discoverability, or Unlisted if the team does not consent to public display. The event must specify which visibility is accepted for judging.</li><li>Teams must have permission to use any music, images, footage, datasets or other third-party material in the video.</li></ul>
+<div class="callout warn"><strong>SEO clarification:</strong> Public, well-titled YouTube videos and event pages can create additional discoverable references to the event and projects. This may support search visibility over time, but it does not guarantee Google or YouTube rankings. Unlisted videos generally do not provide the same public search-discovery benefit. Do not make public posting a condition of judging unless the visibility requirement and consent are clearly stated in advance.</div>
+<h3>C. Project presentation — required</h3>
+<ul><li>PDF or PPTX deck, maximum [number] slides — placeholder.</li><li>Problem, target user and proposed solution.</li><li>System architecture and key technical decisions.</li><li>Demonstrated features and current implementation status.</li><li>Security, privacy, accessibility and reliability considerations where relevant.</li><li>Known limitations, future work and individual contributions.</li></ul>
+<h3>D. Official submission form — required fields</h3>
+<table><tr><th>Field</th><th>Requirement</th></tr>
+<tr><td>Participant / team ID</td><td>Required</td></tr><tr><td>Team name and member list</td><td>Required</td></tr>
+<tr><td>Project title and abstract</td><td>Required</td></tr><tr><td>Selected theme / challenge ID</td><td>Required</td></tr>
+<tr><td>GitHub repository URL</td><td>Required</td></tr><tr><td>YouTube demo URL</td><td>Required</td></tr>
+<tr><td>Presentation deck URL / upload</td><td>Required</td></tr><tr><td>Live demo / deployment URL</td><td>Where available; state if not deployed</td></tr>
+<tr><td>Technology stack and APIs</td><td>Required</td></tr><tr><td>AI and third-party tools disclosure</td><td>Required</td></tr>
+<tr><td>Data sources and licences</td><td>Required where applicable</td></tr><tr><td>Contribution statement</td><td>Required</td></tr>
+<tr><td>Publicity consent selection</td><td>Required choice; separate from judging eligibility where possible</td></tr></table>
+<h3>Submission review checklist</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Team ID and member details match the registration record.</label></li>
+<li><input type="checkbox"><label>GitHub repository URL opens and has the required access.</label></li>
+<li><input type="checkbox"><label>README and setup instructions are present.</label></li>
+<li><input type="checkbox"><label>No exposed secrets or prohibited personal data are visible.</label></li>
+<li><input type="checkbox"><label>YouTube video opens and audio / visuals are understandable.</label></li>
+<li><input type="checkbox"><label>Presentation deck is accessible.</label></li>
+<li><input type="checkbox"><label>AI, APIs, datasets and third-party assets are disclosed.</label></li>
+<li><input type="checkbox"><label>Submission was received before the published deadline.</label></li>
+</ul>
+</section>
+
+<section id="community">
+<h2>10. Participant community and communication</h2>
+<p>Create an official community space before registrations open or at the time of confirmation. The community is the central place for queries, announcements, help and mentor coordination; WhatsApp should be a supplementary channel rather than the sole source of official information.</p>
+<h3>Recommended Discord server structure</h3>
+<table><tr><th>Category</th><th>Channels</th><th>Access / purpose</th></tr>
+<tr><td>START HERE</td><td>#welcome, #rules, #announcements, #event-schedule</td><td>Read-only for participants except reactions / acknowledgements</td></tr>
+<tr><td>HELP DESK</td><td>#registration-help, #team-formation, #technical-support, #submission-help</td><td>Participant questions; support team moderates</td></tr>
+<tr><td>TRACKS</td><td>#track-1, #track-2, #track-3, #open-innovation</td><td>Track-specific discussion; final channel list depends on themes</td></tr>
+<tr><td>MENTORING</td><td>#mentor-questions, scheduled voice rooms</td><td>Mentor support and office-hour queue</td></tr>
+<tr><td>EVENT LIVE</td><td>#live-updates, #submission-reminders, #results</td><td>Time-sensitive official updates</td></tr>
+<tr><td>ORGANISERS ONLY</td><td>#ops-room, #incident-log, #judging-coordination</td><td>Private organiser channels</td></tr></table>
+<h3>Communication rules</h3>
+<ul><li>Publish one canonical source for deadlines, rules and official announcements.</li><li>Pin FAQs, schedule, submission instructions and emergency contacts.</li><li>Use role-based permissions; participants cannot post in official announcement channels.</li><li>Publish support hours and expected response times.</li><li>Never ask participants to share passwords, API secrets or private documents in public channels.</li><li>Use email for formal notices and critical decisions; Discord for community interaction.</li><li>WhatsApp groups may be used for concise reminders only, with consent and privacy controls.</li><li>Maintain a private grievance and incident-reporting route.</li></ul>
+<h3>Communication matrix</h3>
+<table><tr><th>Message</th><th>Primary channel</th><th>Backup</th><th>Owner</th></tr>
+<tr><td>Registration confirmation</td><td>Platform email</td><td>Official email</td><td>Registration desk</td></tr>
+<tr><td>Rules / schedule changes</td><td>Official email + platform announcement</td><td>Discord announcement</td><td>Event director</td></tr>
+<tr><td>General queries</td><td>Discord help desk</td><td>Support email</td><td>Participant support</td></tr>
+<tr><td>Mentor scheduling</td><td>Discord / booking sheet</td><td>Email</td><td>Mentor coordinator</td></tr>
+<tr><td>Urgent outage / deadline notice</td><td>Platform + email + Discord</td><td>SMS / approved channel</td><td>Operations lead</td></tr></table>
+</section>
+
+<section id="evaluation">
+<h2>11. Judging and evaluation framework</h2>
+<p>Use a published rubric, multiple independent evaluators where capacity allows, conflict-of-interest declarations and a documented score consolidation process.</p>
+<h3>Project evaluation rubric — proposed weights</h3>
+<table><tr><th>Criterion</th><th>Weight placeholder</th><th>Evaluation focus</th></tr>
+<tr><td>Problem understanding and relevance</td><td>20%</td><td>Clear problem, target user and evidence of need</td></tr>
+<tr><td>Technical implementation</td><td>25%</td><td>Working prototype, architecture, code quality and integration</td></tr>
+<tr><td>Innovation and originality</td><td>15%</td><td>Distinctiveness and quality of approach</td></tr>
+<tr><td>Feasibility and scalability</td><td>10%</td><td>Practicality, constraints, deployment and maintainability</td></tr>
+<tr><td>Security, privacy and responsible design</td><td>10%</td><td>Risk awareness and appropriate safeguards</td></tr>
+<tr><td>Demo, documentation and communication</td><td>20%</td><td>Reproducibility, clarity, evidence and team explanation</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td></td></tr></table>
+<p class="small">These are proposed weights. Faculty and judging committee must approve and may adjust them by track before registration opens.</p>
+<h3>Evaluation process</h3>
+<ol><li>Administrative screening: eligibility, team size, links and completeness.</li><li>Technical screening: repository access, prototype evidence and rule compliance.</li><li>First-round judging: rubric-based independent scoring.</li><li>Shortlisting: score threshold and tie-break policy applied consistently.</li><li>Final presentation: live demo and judge Q&amp;A.</li><li>Score consolidation: check missing scores, conflicts and anomalies.</li><li>Approval: judging chair and authorised faculty representative approve results.</li><li>Announcement: publish winners and communicate outcomes to all teams.</li></ol>
+<h3>Judge pool — placeholders</h3>
+<table><tr><th>Judge ID</th><th>Name / organisation</th><th>Domain</th><th>Round</th><th>Conflict declaration</th><th>Status</th></tr>
+<tr><td>J-001</td><td>[To be confirmed]</td><td>[Domain]</td><td>[Round]</td><td>[Pending]</td><td>Pending</td></tr>
+<tr><td>J-002</td><td>[To be confirmed]</td><td>[Domain]</td><td>[Round]</td><td>[Pending]</td><td>Pending</td></tr>
+<tr><td>J-003</td><td>[To be confirmed]</td><td>[Domain]</td><td>[Round]</td><td>[Pending]</td><td>Pending</td></tr></table>
+<h3>Judge allocation plan — placeholders</h3>
+<div class="placeholder"><strong>JUDGE-TO-TEAM RATIO:</strong> [Set after expected submission count and judge availability are confirmed.]<br><strong>REVIEWS PER PROJECT:</strong> [Recommended minimum to be approved.]<br><strong>SCORING WINDOW:</strong> [Start / end time.]<br><strong>TIE-BREAK RULE:</strong> [Approved criterion and decision authority.]</div>
+<h3>Judge evaluation metrics — internal quality assurance</h3>
+<table><tr><th>Metric</th><th>Definition</th><th>Target</th></tr>
+<tr><td>Coverage</td><td>Submissions receiving required number of valid reviews</td><td>[Placeholder]</td></tr>
+<tr><td>Timeliness</td><td>Reviews completed by deadline</td><td>[Placeholder]</td></tr>
+<tr><td>Rubric completeness</td><td>All criteria scored with rationale where required</td><td>[Placeholder]</td></tr>
+<tr><td>Conflict compliance</td><td>Declarations completed and conflicts handled</td><td>100% before assignment</td></tr>
+<tr><td>Score consistency</td><td>Review score variance flagged for moderation</td><td>[Set moderation threshold]</td></tr></table>
+</section>
+
+<section id="publicity">
+<h2>12. Participant publicity, blogs and professional posts</h2>
+<p>Encourage participants to document their work and share what they learned. This can improve project visibility, create a public record of student work and extend the reach of the event. The policy should be clear about whether posts are mandatory or optional.</p>
+<h3>Recommended participant deliverable</h3>
+<div class="card"><span class="pill green">Recommended policy</span><h3>One public project reflection per team</h3><p>Each team publishes at least one project update or reflection through a blog, LinkedIn post, Dev.to article, Hashnode post, personal portfolio or another approved public channel. Individual members may also share their own contributions.</p></div>
+<ul><li>Suggested timing: after project submission or after the event, not during core build hours.</li><li>Suggested content: problem, approach, key features, technology choices, lessons learned, team credits and event acknowledgement.</li><li>Include the official event name and event page link where appropriate.</li><li>Do not disclose private participant information, sponsor-confidential material, API keys or sensitive datasets.</li><li>Do not require participants to create a social account solely to qualify for judging unless the university explicitly approves that condition.</li><li>Collect the public URL in a post-event form or optional submission field.</li><li>Provide a non-public alternative for participants who cannot or do not wish to publish publicly.</li></ul>
+<h3>Suggested post template</h3>
+<div class="placeholder">We participated in [Event Name], a national-level virtual hackathon hosted by [Institution]. Our team built [Project Name] to address [Problem]. We explored [key technologies], implemented [main features] and learned [one or two lessons].<br><br>Project repository: [GitHub URL]<br>Demo: [YouTube URL]<br>Team: [Names]<br>Event: [Official event URL]</div>
+<h3>Event-level SEO and discoverability</h3>
+<ul><li>Publish one canonical event landing page on the university's official domain or approved event domain.</li><li>Use a clear page title, event description, date, eligibility, host identity, registration link and structured headings.</li><li>Publish official event updates and a post-event results / highlights page.</li><li>Encourage teams to use consistent event naming in public YouTube titles and blog posts.</li><li>Link the official event page, GitHub repositories and public demo videos where permission is granted.</li><li>Use descriptive alt text, captions and accessible page structure.</li><li>Track referral traffic and search performance through university-approved analytics.</li></ul>
+<div class="callout warn"><strong>Expectation management:</strong> SEO is a possible secondary benefit, not a guaranteed outcome. Search engines decide whether and when to index pages and videos. Publicity permissions, participant consent, platform terms and university branding approvals must be respected.</div>
+</section>
+
+<section id="certificates">
+<h2>13. Certificates, results and post-event recognition</h2>
+<h3>Certificate categories — proposed</h3>
+<ul><li>Participation certificate (subject to defined attendance / submission criteria).</li><li>Winner, runner-up and special-award certificates.</li><li>Finalist certificate.</li><li>Mentor and judge appreciation certificates.</li><li>Volunteer and organising committee certificates.</li><li>Partner / sponsor recognition certificate, where approved.</li></ul>
+<h3>Certificate data fields</h3>
+<table><tr><th>Field</th><th>Requirement</th></tr><tr><td>Unique certificate ID</td><td>Required; unique and auditable</td></tr><tr><td>Recipient name</td><td>Match verified registration record</td></tr><tr><td>Event and edition</td><td>Official approved event title</td></tr><tr><td>Certificate category</td><td>Participation / winner / mentor / etc.</td></tr><tr><td>Issue date</td><td>Approved date</td></tr><tr><td>Authorised signatories</td><td>University-approved signatories</td></tr><tr><td>Verification method</td><td>QR / verification URL if implemented</td></tr></table>
+<h3>Post-event workflow</h3>
+<div class="flow"><div class="step">Validate results</div><div class="arrow">→</div><div class="step">Approve recipient list</div><div class="arrow">→</div><div class="step">Generate certificates</div><div class="arrow">→</div><div class="step">Quality-check</div><div class="arrow">→</div><div class="step">Distribute &amp; archive</div></div>
+</section>
+
+<section id="team">
+<h2>14. Proposed organising committee and responsibility allocation</h2>
+<p>The following roster is transcribed from the supplied organising-team list. Role titles and spelling should be verified by the faculty convener before the report is circulated externally. The roster is a proposed working allocation, not confirmation of formal appointment.</p>
+<table><tr><th>Position / team</th><th>Names from supplied roster</th><th>Primary responsibility</th></tr>
+<tr><td>Vice President</td><td>Abhivarnika M</td><td>Support leadership, coordination and escalation</td></tr>
+<tr><td>Secretary</td><td>Lakshya Bamboli</td><td>Minutes, approvals, official records and correspondence</td></tr>
+<tr><td>Co-Secretary</td><td>Manikanta Lakshma Reddy</td><td>Documentation and coordination support</td></tr>
+<tr><td>Treasurer</td><td>Sparsh Jhunjhunwala</td><td>Budget, expense records and financial reporting</td></tr>
+<tr><td>Co-Treasurer</td><td>Macha Saikamal</td><td>Finance support and reconciliation</td></tr>
+<tr><td>Operational Lead</td><td>Anser; Srimanth Ch; Hansith T</td><td>Schedule, participant flow, check-in and event-day operations</td></tr>
+<tr><td>Technical Lead</td><td>Rishvin; Maganti Venkata Vishwaksena</td><td>Platform configuration, technical architecture, submission workflow and support</td></tr>
+<tr><td>Marketing Lead &amp; Digital Media</td><td>Shaik Shahul Parvez; Hansika Nune; Raj Sehan</td><td>Branding, social media, content and campaign assets</td></tr>
+<tr><td>Outreach Lead</td><td>Veekshitha; Vaishnavi Konkimalla</td><td>College outreach, ambassadors and community partnerships</td></tr>
+<tr><td>Training and Research</td><td>Bhavi Mahnot; Siddeshwar Kasetty; Vindhya Lekhana</td><td>Workshops, track research, problem statements and learning resources</td></tr></table>
+<h3>Additional functional owners to assign</h3>
+<table><tr><th>Function</th><th>Proposed owner</th><th>Key outputs</th></tr>
+<tr><td>Faculty convener / institutional liaison</td><td>[Faculty appointment]</td><td>Approval, policy oversight, escalation and sign-off</td></tr>
+<tr><td>Event director</td><td>[To be assigned]</td><td>Integrated delivery and decision-making</td></tr>
+<tr><td>Mentor coordinator</td><td>[To be assigned]</td><td>Mentor sourcing, allocation, schedule and feedback</td></tr>
+<tr><td>Judging coordinator</td><td>[To be assigned]</td><td>Judge sourcing, conflict checks, scoring and results</td></tr>
+<tr><td>Participant support lead</td><td>[To be assigned]</td><td>Help desk, FAQs, queries and incident routing</td></tr>
+<tr><td>Certificates and data coordinator</td><td>[To be assigned]</td><td>Verified records, certificate generation and archive</td></tr>
+<tr><td>Sponsorship / partnerships lead</td><td>[To be assigned]</td><td>Sponsor pipeline, proposals and agreements</td></tr></table>
+<h3>Decision and escalation model</h3>
+<ul><li>Faculty convener: final institutional authority and approval.</li><li>Event director: day-to-day event decisions within approved scope.</li><li>Functional leads: execution of their assigned workstreams.</li><li>Secretary: decision log, meeting minutes and document control.</li><li>Treasurer: spending only against approved budget and authorisation.</li><li>Technical lead: platform configuration and technical incident response; no unilateral changes to eligibility or competition rules.</li></ul>
+</section>
+
+<section id="partners">
+<h2>15. Partnerships, sponsors and prizes</h2>
+<p>Potential organisations should be approached only after institutional approval. Their inclusion below indicates an outreach prospect, not an existing agreement.</p>
+<table><tr><th>Organisation / category</th><th>Potential contribution</th><th>Proposed approach</th></tr>
+<tr><td>HackIndia</td><td>Hackathon operations, ecosystem and partner support</td><td>Request collaboration scope, delivery model and commercial proposal</td></tr>
+<tr><td>WeMakeDevs</td><td>Developer community, outreach, mentors and workshops</td><td>Request community / co-hosting partnership discussion</td></tr>
+<tr><td>Devfolio</td><td>Hackathon registration and management platform</td><td>Request organiser onboarding, capabilities and pricing</td></tr>
+<tr><td>Unstop</td><td>Event discovery and student reach</td><td>Request listing and organiser feature details</td></tr>
+<tr><td>Technology companies</td><td>Cloud credits, APIs, tooling and technical sessions</td><td>Prepare technology sponsorship deck</td></tr>
+<tr><td>Startups / enterprises</td><td>Problem statements, judges, mentors and prizes</td><td>Approach with track-specific proposal</td></tr>
+<tr><td>Academic institutions</td><td>Outreach, ambassadors, judges and participants</td><td>Send official invitation / collaboration letter</td></tr></table>
+<h3>Sponsorship tiers — placeholders</h3>
+<table><tr><th>Tier</th><th>Indicative benefits</th><th>Contribution</th></tr><tr><td>Title sponsor</td><td>Top-level branding, opening acknowledgement, approved keynote and event visibility</td><td>[Amount / in-kind]</td></tr><tr><td>Gold sponsor</td><td>Prominent branding, track association and approved judge / mentor participation</td><td>[Amount / in-kind]</td></tr><tr><td>Technology sponsor</td><td>Cloud credits, APIs, software licences or developer resources</td><td>[In-kind value]</td></tr><tr><td>Community partner</td><td>Outreach, community engagement and mentor referrals</td><td>[Scope]</td></tr><tr><td>Knowledge partner</td><td>Workshops, technical resources and subject experts</td><td>[Scope]</td></tr></table>
+<h3>Prize pool and benefits</h3>
+<div class="placeholder"><strong>PRIZE POOL:</strong> [To be confirmed after budget and sponsor commitments.]<br><strong>AWARD CATEGORIES:</strong> [Overall winner, runner-up, third place, track awards and special awards.]<br><strong>NON-CASH BENEFITS:</strong> [Cloud credits, subscriptions, mentorship, internships or merchandise — only where formally committed.]</div>
+</section>
+
+<section id="documents">
+<h2>16. Required document and asset register</h2>
+<p>Maintain a central, access-controlled event folder. Assign an owner, version, approval status and due date to every document. The following register is a planning checklist; some items may be combined if the university's document-control process allows.</p>
+<h3>A. Approval and governance</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Concept note / event proposal.</label></li>
+<li><input type="checkbox"><label>Faculty approval and institutional sanction.</label></li>
+<li><input type="checkbox"><label>Appointment / nomination of faculty convener and event director.</label></li>
+<li><input type="checkbox"><label>Organising committee roster and responsibility matrix.</label></li>
+<li><input type="checkbox"><label>Meeting minutes, decision log and action tracker.</label></li>
+<li><input type="checkbox"><label>Event master plan, calendar and milestone tracker.</label></li>
+<li><input type="checkbox"><label>Budget proposal, approvals, purchase records and expense statement.</label></li>
+</ul>
+<h3>B. Participant-facing documents</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Official event landing page / brochure.</label></li>
+<li><input type="checkbox"><label>Registration form and field dictionary.</label></li>
+<li><input type="checkbox"><label>Eligibility criteria and participant guidelines.</label></li>
+<li><input type="checkbox"><label>Official rulebook and code of conduct.</label></li>
+<li><input type="checkbox"><label>Privacy notice, consent language and publicity permissions.</label></li>
+<li><input type="checkbox"><label>Team formation and cross-college participation guidelines.</label></li>
+<li><input type="checkbox"><label>FAQ and participant onboarding guide.</label></li>
+<li><input type="checkbox"><label>Event schedule and joining instructions.</label></li>
+<li><input type="checkbox"><label>Submission guidelines and submission form.</label></li>
+<li><input type="checkbox"><label>GitHub repository checklist / README template.</label></li>
+<li><input type="checkbox"><label>YouTube demo-video guidelines.</label></li>
+<li><input type="checkbox"><label>Project presentation template.</label></li>
+<li><input type="checkbox"><label>Grievance / incident reporting instructions.</label></li>
+</ul>
+<h3>C. Mentors, judges and partners</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Mentor invitation and confirmation email.</label></li>
+<li><input type="checkbox"><label>Mentor profile and expertise form.</label></li>
+<li><input type="checkbox"><label>Mentor guidelines, schedule and allocation sheet.</label></li>
+<li><input type="checkbox"><label>Mentor feedback / evaluation form.</label></li>
+<li><input type="checkbox"><label>Judge invitation and confirmation email.</label></li>
+<li><input type="checkbox"><label>Judge profile and conflict-of-interest declaration.</label></li>
+<li><input type="checkbox"><label>Judging rubric, score sheet and moderation record.</label></li>
+<li><input type="checkbox"><label>Sponsor proposal / sponsorship deck.</label></li>
+<li><input type="checkbox"><label>Partner outreach tracker and approved agreement / MoU, where required.</label></li>
+<li><input type="checkbox"><label>College ambassador invitation and guidelines.</label></li>
+</ul>
+<h3>D. Operations and technical documents</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Platform comparison and selection approval.</label></li>
+<li><input type="checkbox"><label>Platform configuration and access-control checklist.</label></li>
+<li><input type="checkbox"><label>Participant master register and team master register.</label></li>
+<li><input type="checkbox"><label>Mentor, judge, sponsor and college contact registers.</label></li>
+<li><input type="checkbox"><label>Discord server structure, moderation policy and channel owners.</label></li>
+<li><input type="checkbox"><label>Communication plan and message templates.</label></li>
+<li><input type="checkbox"><label>Technical runbook, backup plan and incident log.</label></li>
+<li><input type="checkbox"><label>Submission tracking sheet and eligibility-screening checklist.</label></li>
+<li><input type="checkbox"><label>Attendance / check-in records.</label></li>
+<li><input type="checkbox"><label>Result consolidation sheet and approval record.</label></li>
+</ul>
+<h3>E. Certificates, publicity and closure</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Approved certificate templates and signatory confirmation.</label></li>
+<li><input type="checkbox"><label>Certificate recipient master and unique ID register.</label></li>
+<li><input type="checkbox"><label>Winner announcement and results page.</label></li>
+<li><input type="checkbox"><label>Social media, press and post-event communication assets.</label></li>
+<li><input type="checkbox"><label>Participant blog / LinkedIn sharing guidance and post-event link collection form.</label></li>
+<li><input type="checkbox"><label>Participant, mentor and judge feedback forms.</label></li>
+<li><input type="checkbox"><label>Post-event report with participation, submission and impact metrics.</label></li>
+<li><input type="checkbox"><label>Financial closure and sponsor acknowledgement report.</label></li>
+<li><input type="checkbox"><label>Data retention / deletion and archive sign-off.</label></li>
+</ul>
+</section>
+
+<section id="risks">
+<h2>17. Risk management, privacy and operational controls</h2>
+<table><tr><th>Risk</th><th>Control / mitigation</th><th>Owner</th></tr>
+<tr><td>Duplicate or false registrations</td><td>Email verification, duplicate checks and institution detail validation</td><td>Registration lead</td></tr>
+<tr><td>Cross-college team data mismatch</td><td>Individual registration IDs and team-member reconciliation</td><td>Operations</td></tr>
+<tr><td>Platform outage</td><td>Exported backup, alternate submission form and documented extension authority</td><td>Technical lead</td></tr>
+<tr><td>GitHub / YouTube links inaccessible</td><td>Automated or manual link checks before judging; clear visibility instructions</td><td>Submission desk</td></tr>
+<tr><td>Secrets in repositories</td><td>Pre-submission security checklist and secret scanning where feasible</td><td>Technical team</td></tr>
+<tr><td>Plagiarism / false claims</td><td>Repository review, disclosure, technical walkthrough and documented process</td><td>Judging coordinator</td></tr>
+<tr><td>Mentor / judge conflicts</td><td>Declarations and assignment restrictions</td><td>Mentor / judging coordinators</td></tr>
+<tr><td>Low mentor coverage</td><td>Capacity-based allocation, office-hour booking and reserve mentors</td><td>Mentor coordinator</td></tr>
+<tr><td>Harassment / disruption</td><td>Code of conduct, moderation, private reporting and escalation process</td><td>Operations / faculty</td></tr>
+<tr><td>Personal data exposure</td><td>Collect minimum necessary data, restrict access, define retention and deletion</td><td>Faculty / data owner</td></tr>
+<tr><td>Prize or sponsor delay</td><td>Written commitments and approved funding before public announcement</td><td>Treasurer / partnerships</td></tr>
+<tr><td>Publicity without consent</td><td>Separate publicity permissions and takedown contact</td><td>Marketing / secretary</td></tr></table>
+<h3>Data handling principles</h3>
+<ul><li>Collect only information needed for eligibility, event delivery, judging and certificates.</li><li>Publish a privacy notice explaining purpose, access, sharing, retention and contact for concerns.</li><li>Restrict access to participant contact details and identity evidence.</li><li>Do not publish participant phone numbers, private email addresses or verification documents.</li><li>Set a retention period and deletion process with university approval.</li><li>Use approved university accounts and storage; avoid personal drives for sensitive event data.</li><li>Obtain appropriate permission before publishing names, photos, project videos or social links.</li></ul>
+</section>
+
+<section id="timeline">
+<h2>18. Six-week implementation roadmap</h2>
+<table><tr><th>Week</th><th>Workstream</th><th>Deliverables / exit gate</th></tr>
+<tr><td>1</td><td>Approval and governance</td><td>Approved concept, faculty convener, committee, scope, preliminary budget</td></tr>
+<tr><td>2</td><td>Platforms and partners</td><td>Platform comparison, partner outreach, sponsor pipeline, draft rules and privacy review</td></tr>
+<tr><td>3</td><td>Event design and launch</td><td>Approved themes, website, registration workflow, community setup and public launch</td></tr>
+<tr><td>4</td><td>National outreach</td><td>College ambassadors, webinars, marketing campaign, mentor / judge confirmations</td></tr>
+<tr><td>5</td><td>Readiness and verification</td><td>Team lock, FAQs, platform test, mentor allocation, judging calibration and dry run</td></tr>
+<tr><td>6</td><td>Event and closure</td><td>Hackathon delivery, judging, results, certificates, feedback and post-event report</td></tr></table>
+<div class="callout warn"><strong>Schedule dependency:</strong> Six weeks is a planning assumption. Do not open registration until the host approval, dates, platform, rules, data notice, submission method, judging capacity and support ownership are confirmed.</div>
+</section>
+
+<section id="kpis">
+<h2>19. Success metrics and reporting</h2>
+<table><tr><th>Area</th><th>Metric</th><th>Definition</th><th>Target</th></tr>
+<tr><td>Reach</td><td>Registrations</td><td>Unique completed registrations</td><td>[Placeholder]</td></tr>
+<tr><td>National reach</td><td>Institutions / states represented</td><td>Distinct verified institutions and states</td><td>[Placeholder]</td></tr>
+<tr><td>Participation</td><td>Confirmed participants</td><td>Verified participants who check in</td><td>[Placeholder]</td></tr>
+<tr><td>Team diversity</td><td>Cross-college teams</td><td>Teams with members from 2+ institutions</td><td>[Placeholder]</td></tr>
+<tr><td>Engagement</td><td>Active teams</td><td>Teams completing required progress / check-in</td><td>[Placeholder]</td></tr>
+<tr><td>Delivery</td><td>Valid submissions</td><td>Submissions meeting required completeness checks</td><td>[Placeholder]</td></tr>
+<tr><td>Mentoring</td><td>Mentor coverage and satisfaction</td><td>Teams reached, sessions delivered and feedback</td><td>[Placeholder]</td></tr>
+<tr><td>Judging</td><td>Review coverage</td><td>Submissions with required number of scores</td><td>[Placeholder]</td></tr>
+<tr><td>Visibility</td><td>Public project links</td><td>Consented public blogs, posts and demo videos</td><td>[Placeholder]</td></tr>
+<tr><td>Experience</td><td>Participant satisfaction</td><td>Post-event survey results</td><td>[Placeholder]</td></tr></table>
+<p>Initial planning capacity may be set at 200–300 registrations, but this is not a forecast. Confirm capacity after the platform, support team, mentor pool and judging pool are known.</p>
+</section>
+
+<section id="decisions">
+<h2>20. Decisions required before public launch</h2>
+<table><tr><th>Decision</th><th>Recommended starting point</th><th>Approver / owner</th><th>Status</th></tr>
+<tr><td>Host and department</td><td>Woxsen University; department / student body to be confirmed</td><td>University / faculty</td><td>Pending</td></tr>
+<tr><td>Event name and brand</td><td>[Working title]</td><td>Faculty / marketing</td><td>Pending</td></tr>
+<tr><td>Dates and duration</td><td>Friday–Sunday, dates TBD</td><td>Faculty / event director</td><td>Pending</td></tr>
+<tr><td>Eligibility and age policy</td><td>Eligible college / university students; age and consent rules TBD</td><td>Faculty / administration</td><td>Pending</td></tr>
+<tr><td>Team size</td><td>1–6; cross-college allowed</td><td>Faculty convener</td><td>Proposed</td></tr>
+<tr><td>Fee and prize pool</td><td>Free registration; prizes subject to secured funding</td><td>Finance / university</td><td>Pending</td></tr>
+<tr><td>Registration platform</td><td>Devfolio or Unstop after comparison</td><td>Technical / operations</td><td>Pending</td></tr>
+<tr><td>Submission policy</td><td>GitHub repo + YouTube demo + presentation</td><td>Technical / judging</td><td>Proposed</td></tr>
+<tr><td>Public posting</td><td>One team reflection encouraged; mandatory status to be approved</td><td>Faculty / marketing</td><td>Pending</td></tr>
+<tr><td>Mentors and judges</td><td>Pool, ratio and metrics to be confirmed</td><td>Faculty / coordinators</td><td>Pending</td></tr>
+<tr><td>Privacy and IP terms</td><td>University-reviewed policy and consent</td><td>Administration / legal</td><td>Pending</td></tr>
+<tr><td>Partners and sponsors</td><td>Outreach after approval; no assumed commitments</td><td>Partnership lead</td><td>Pending</td></tr></table>
+</section>
+
+<section id="checklist">
+<h2>21. Master readiness checklist</h2>
+<p>Use this checklist during planning. Tick items only when the deliverable is complete and the responsible owner has verified it.</p>
+<div class="actions"><button class="btn" onclick="window.print()">Print / Save as PDF</button><button class="btn" onclick="resetChecks()">Reset checkboxes</button></div>
+<h3>Governance and approval</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Faculty approval and host confirmation received.</label></li>
+<li><input type="checkbox"><label>Faculty convener and event director appointed.</label></li>
+<li><input type="checkbox"><label>Organising committee and role owners confirmed.</label></li>
+<li><input type="checkbox"><label>Dates, event name, format and target capacity approved.</label></li>
+<li><input type="checkbox"><label>Budget and spending authority approved.</label></li>
+</ul>
+<h3>Platform and participant experience</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Registration platform tested for solo, six-member and cross-college teams.</label></li>
+<li><input type="checkbox"><label>Master participant and team registers prepared.</label></li>
+<li><input type="checkbox"><label>GitHub and YouTube submission links tested.</label></li>
+<li><input type="checkbox"><label>Discord community and moderation roles configured.</label></li>
+<li><input type="checkbox"><label>Official email, FAQs and help desk ready.</label></li>
+</ul>
+<h3>Competition readiness</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Themes and problem statements approved.</label></li>
+<li><input type="checkbox"><label>Rulebook, code of conduct and IP policy approved.</label></li>
+<li><input type="checkbox"><label>Mentors confirmed and allocation plan published.</label></li>
+<li><input type="checkbox"><label>Judges confirmed, conflicts declared and rubric calibrated.</label></li>
+<li><input type="checkbox"><label>Submission screening and results approval process tested.</label></li>
+</ul>
+<h3>Communications and closure</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>National outreach campaign and ambassador programme ready.</label></li>
+<li><input type="checkbox"><label>Sponsors and prizes have written confirmation.</label></li>
+<li><input type="checkbox"><label>Certificate templates and recipient data process approved.</label></li>
+<li><input type="checkbox"><label>Publicity consent and post-event sharing guidance published.</label></li>
+<li><input type="checkbox"><label>Post-event survey, report and data-retention plan prepared.</label></li>
+</ul>
+<div class="callout good"><strong>Launch gate:</strong> Public registration should open only after institutional approval, event dates, rules, registration platform, privacy notice, team policy, submission workflow, mentor/judge capacity and participant support have been confirmed.</div>
+</section>
+
+<footer>
+<strong>National-Level Virtual Hackathon — Proposal &amp; Execution Plan</strong><br>
+Prepared as a working planning document for institutional discussion. This document contains proposed structures and placeholders; it is not an announcement, commitment, approved budget, partnership agreement or final rulebook.<br><br>
+Document owner: [To be assigned] · Version: 0.2 · Date: 14 December 2026 · Review status: Draft for faculty review
+</footer>
+</main>
+</div>
+<script>
+function resetChecks(){document.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=false)}
+</script>
+</body>
+</html>
