@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Virtual Hackathon Platform Research & Selection Report</title>
+<style>
+:root{
+  --ink:#17212b;--muted:#596775;--soft:#73808d;--line:#dce3e8;--paper:#f5f7f8;--white:#fff;
+  --navy:#10253c;--navy2:#183c58;--teal:#087e83;--teal-soft:#e5f4f3;--blue:#2463a6;--blue-soft:#eaf1f9;
+  --gold:#a86d12;--gold-soft:#fff4df;--red:#a33e3e;--red-soft:#fff0ef;--green:#23744d;--green-soft:#eaf6ef;
+  --shadow:0 14px 36px rgba(20,38,54,.08);--radius:18px;--max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#145d8a;text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 12px;border-radius:9px;font-size:12px;font-weight:700}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.hero{background:linear-gradient(118deg,#0d2034 0%,#173e58 64%,#116c70 100%);color:#fff;padding:64px 0 54px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-150px;top:-250px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#9bd1d0}
+.hero h1{font-size:clamp(34px,5.5vw,62px);line-height:1.02;letter-spacing:-.045em;max-width:850px;margin:18px 0 20px;font-weight:790}
+.hero p{max-width:750px;color:#d6e3ea;font-size:17px;margin:0 0 26px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid rgba(255,255,255,.25);color:#e6f2f4;padding:6px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:20px;margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font-size:12px;color:#c4d5de}
+.hero-meta strong{color:white;font-weight:700}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;padding:34px 0 80px}
+.toc{position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 6px 20px rgba(20,38,54,.04);max-height:calc(100vh - 110px);overflow:auto}
+.toc h3{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--soft);margin:0 0 10px}
+.toc a{display:block;padding:6px 8px;color:#465664;border-radius:7px;font-size:12px;line-height:1.35}
+.toc a:hover{background:#eff4f6;text-decoration:none;color:var(--navy)}
+main{min-width:0}
+section{margin:0 0 30px;scroll-margin-top:85px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:15px}
+.kicker{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin-bottom:6px}
+h2{font-size:27px;line-height:1.15;letter-spacing:-.03em;margin:0;color:var(--navy)}
+h3{font-size:17px;line-height:1.3;margin:0 0 9px;color:var(--navy)}
+h4{font-size:13px;margin:0 0 6px;color:var(--navy)}
+p{margin:8px 0 12px}
+.lead{font-size:17px;line-height:1.55;color:#354654}
+.subtle{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 4px 18px rgba(20,38,54,.035)}
+.card + .card{margin-top:12px}
+.callout{padding:17px 19px;border-radius:12px;border-left:4px solid var(--teal);background:#edf7f6;margin:15px 0}
+.callout.gold{border-color:var(--gold);background:var(--gold-soft)}
+.callout.red{border-color:var(--red);background:var(--red-soft)}
+.callout strong{color:var(--navy)}
+.grid{display:grid;gap:13px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;min-height:125px}
+.metric .num{font-size:27px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:var(--navy)}
+.metric .label{font-weight:750;font-size:12px;margin-top:7px;color:#304354}
+.metric .note{font-size:10px;color:var(--soft);margin-top:5px;line-height:1.4}
+.tag{display:inline-block;padding:4px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.tag.ok{background:var(--green-soft);color:var(--green)}.tag.partial{background:var(--gold-soft);color:var(--gold)}.tag.unknown{background:#eef1f4;color:#56616b}.tag.risk{background:var(--red-soft);color:var(--red)}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;overflow:hidden}
+.diagram svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--teal)}
+.legend span:nth-child(2):before{background:var(--blue)}.legend span:nth-child(3):before{background:var(--gold)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:12px;line-height:1.45}
+th,td{padding:11px 12px;border-bottom:1px solid #e8edf0;vertical-align:top;text-align:left}
+thead th{position:sticky;top:0;background:#edf2f5;color:#203448;font-size:11px;letter-spacing:.02em;z-index:2}
+th:first-child,td:first-child{position:sticky;left:0;background:#f8fafb;z-index:1;min-width:190px;font-weight:750;color:#24394b}
+thead th:first-child{z-index:3;background:#e6edf1}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f7fafb}tbody tr:hover td:first-child{background:#eef3f6}
+.cell{display:block;color:#3f4e5a}
+.cell b{display:block;font-size:11px;margin-bottom:3px;color:#23384b}
+.table-note{font-size:11px;color:var(--muted);margin:9px 0 0}
+.searchbar{display:flex;gap:10px;align-items:center;margin:12px 0}
+.searchbar input{flex:1;min-width:150px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff}
+.searchbar .btn{white-space:nowrap}
+.platform{border-top:4px solid var(--teal)}
+.platform.devfolio{border-top-color:#316db0}.platform.devpost{border-top-color:#183c58}.platform.unstop{border-top-color:#e2a22d}.platform.hackindia{border-top-color:#15929a}.platform.wmd{border-top-color:#7759aa}
+.platform-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:10px}
+.platform-top h3{font-size:21px;margin:0}
+.platform-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.fact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.fact{padding:10px;background:#f5f8fa;border-radius:9px}
+.fact strong{display:block;font-size:17px;color:var(--navy)}
+.fact span{display:block;font-size:10px;color:var(--muted);line-height:1.35}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.clean-list{padding-left:18px;margin:8px 0}.clean-list li{margin:5px 0}
+.checklist{list-style:none;padding:0;margin:8px 0}
+.checklist li{padding:8px 0;border-bottom:1px solid #edf0f2;display:flex;gap:9px;align-items:flex-start;font-size:13px}
+.checklist li:last-child{border-bottom:0}
+.checklist input{margin-top:4px;accent-color:var(--teal);width:15px;height:15px;flex:none}
+.checklist label{cursor:pointer}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.flow-step{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;position:relative}
+.flow-step:not(:last-child):after{content:"→";position:absolute;right:-10px;top:40%;font-weight:900;color:var(--teal);z-index:1}
+.flow-step .n{font-size:10px;color:var(--teal);font-weight:900;letter-spacing:.12em}
+.flow-step strong{display:block;font-size:12px;margin:5px 0;color:var(--navy)}
+.flow-step small{font-size:10px;color:var(--muted);line-height:1.4;display:block}
+.risk-table td:first-child{min-width:145px}
+.source-list{counter-reset:s;list-style:none;padding:0;margin:0}
+.source-list li{counter-increment:s;padding:12px 0;border-bottom:1px solid #edf0f2;font-size:12px}
+.source-list li:before{content:"S" counter(s,decimal-leading-zero);display:inline-block;color:var(--teal);font-weight:900;width:34px}
+.source-list li:last-child{border-bottom:0}
+.source-list a{font-weight:700}
+.source-list .desc{display:block;color:var(--muted);margin:3px 0 0 34px}
+.note-box{border:1px dashed #c4cfd6;border-radius:11px;padding:13px 15px;background:#fbfcfd;font-size:12px;color:#52616d}
+.pillrow{display:flex;flex-wrap:wrap;gap:7px}
+.pillrow span{background:#f0f4f6;border:1px solid #dfe6ea;color:#52616d;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:700}
+.scorecard{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.scorecard div{background:#fff;padding:10px;font-size:11px}.scorecard .head{background:#edf2f5;font-weight:800;color:var(--navy)}.scorecard .rowlabel{font-weight:750;background:#f8fafb}
+.score-high{color:var(--green);font-weight:800}.score-mid{color:var(--gold);font-weight:800}.score-low{color:var(--muted);font-weight:700}
+.footer{padding:28px 0 45px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.disclaimer{font-size:11px;color:#697783}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.toc h3{grid-column:1/-1}.grid.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.wrap{width:min(100% - 24px,var(--max))}.hero{padding:44px 0 38px}.hero h1{font-size:38px}.layout{padding-top:20px}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two,.grid.three,.columns{grid-template-columns:1fr}.grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.fact-list{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow-step:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-14px}.section-head{align-items:flex-start;flex-direction:column}.scorecard{grid-template-columns:1.2fr repeat(5,minmax(72px,1fr));overflow:auto}}
+@media print{
+  @page{size:A4;margin:15mm}
+  body{background:#fff;font-size:10pt;color:#111}.topbar,.toc,.actions,.searchbar{display:none!important}.hero{padding:25mm 0 18mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.layout{display:block;padding:12mm 0}.card,.metric,.diagram,.table-wrap{box-shadow:none;break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0;font-size:7pt}th,td{padding:5px}th:first-child,td:first-child{position:static}.platform{break-inside:avoid}section{break-inside:auto}.platform,.callout,.diagram,.grid{break-inside:avoid}a{color:#111;text-decoration:underline}.footer{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap topbar-inner">
+  <div class="brand"><span class="brand-mark">VH</span> Research & Decision Report</div>
+  <div class="actions"><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn primary" onclick="document.getElementById('recommendation').scrollIntoView({behavior:'smooth'})">Go to recommendation</button></div>
+</div></div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Platform due diligence · Virtual event operations</div>
+  <h1>Choosing the right platform to host a virtual hackathon.</h1>
+  <p>A research-led comparison of HackIndia, WeMakeDevs, Unstop, Devfolio and Devpost — covering platform capabilities, reach, pricing signals, event operations, judging, analytics, integrations, risks and fit for a student-led national hackathon.</p>
+  <div class="pills"><span class="pill">5 providers reviewed</span><span class="pill">Official-source-first research</span><span class="pill">Detailed comparison matrix</span><span class="pill">Interactive due-diligence checklist</span></div>
+  <div class="hero-meta"><span><strong>Prepared for:</strong> Cyber Nexus · Woxsen University (working context)</span><span><strong>Research snapshot:</strong> 18 December 2026</span><span><strong>Status:</strong> Preliminary desktop research; vendor validation pending</span></div>
+</div></header>
+<div class="wrap layout">
+<nav class="toc" aria-label="Contents">
+  <h3>Report contents</h3>
+  <a href="#executive">01 · Executive summary</a>
+  <a href="#method">02 · Scope and methodology</a>
+  <a href="#market">03 · Provider categories</a>
+  <a href="#reach">04 · Public reach metrics</a>
+  <a href="#matrix">05 · Master comparison</a>
+  <a href="#operations">06 · Workflow comparison</a>
+  <a href="#platforms">07 · Provider deep dives</a>
+  <a href="#fit">08 · Use-case fit</a>
+  <a href="#recommendation">09 · Recommendation</a>
+  <a href="#cost">10 · Cost model</a>
+  <a href="#kpis">11 · Success metrics</a>
+  <a href="#risk">12 · Risk register</a>
+  <a href="#checklist">13 · Vendor checklist</a>
+  <a href="#rfi">14 · Questions to send</a>
+  <a href="#sources">15 · Sources</a>
+</nav>
+<main>
+<section id="executive">
+  <div class="section-head"><div><div class="kicker">01 / Decision brief</div><h2>Executive summary</h2></div><span class="tag partial">Provisional recommendation</span></div>
+  <div class="card">
+    <p class="lead"><strong>Do not treat all five providers as interchangeable.</strong> The best operating model is likely to use one hackathon-native platform as the system of record, one India-focused discovery channel, and — only if the value is clear — one managed event/community partner.</p>
+    <div class="callout"><strong>Initial shortlist:</strong> run a hands-on organizer trial with <strong>Devfolio and Devpost</strong>. Use <strong>Unstop</strong> as a distribution and registration-discovery channel. Evaluate <strong>HackIndia or WeMakeDevs</strong> as a partnership option, not automatically as the core submission/judging system.</div>
+    <div class="grid three">
+      <div class="metric"><div class="num">Devfolio</div><div class="label">Best first platform trial</div><div class="note">Documented organizer dashboard, online/sponsor judging, score CSV and student-run pricing signal. [S16–S24]</div></div>
+      <div class="metric"><div class="num">Devpost</div><div class="label">Strongest public analytics evidence</div><div class="note">Student-only online events can qualify for free hosting; rich CSV and conversion reporting. [S25–S30]</div></div>
+      <div class="metric"><div class="num">Unstop</div><div class="label">Strongest India discovery layer</div><div class="note">Broad student/fresher network; student/college organizers can list opportunities free. [S12–S15]</div></div>
+    </div>
+    <p><strong>Why this structure?</strong> A hackathon needs more than event listing. The event system must reliably handle participant eligibility, team states, submission deadlines, project evidence, judge allocation, scoring, communication, result records and data exports. Reach providers help recruitment; managed partners can provide operational leverage; the core platform must remain the authoritative record.</p>
+    <p class="small">This recommendation assumes a student-led event, likely India-focused, with an online participation model and a constrained or carefully governed budget. The actual scope, team size, duration and participant eligibility have not yet been finalized.</p>
+  </div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="card"><h3>What the evidence supports</h3><ul class="clean-list"><li>Devfolio documents a full organizer workflow including review, communications, project administration and multiple judging modes.</li><li>Devpost explicitly documents free online hosting for verified student organizations running student-only events.</li><li>Unstop documents free opportunity listings for college/student organizers and structured rounds/submission workflows.</li><li>HackIndia and WeMakeDevs publish meaningful ecosystem and managed-event claims, but pricing and detailed organizer-side controls need written confirmation.</li></ul></div>
+    <div class="card"><h3>What remains unverified</h3><ul class="clean-list"><li>Final event-specific pricing, tax treatment and any prize or platform fees.</li><li>Data ownership, export permissions, retention, sponsor sharing and deletion process.</li><li>Maximum upload sizes, concurrency limits, uptime commitments and support SLAs.</li><li>Whether every advertised enterprise capability is included in a free student-organizer account.</li></ul></div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="section-head"><div><div class="kicker">02 / Research integrity</div><h2>Scope, methodology and evidence rules</h2></div></div>
+  <div class="card">
+    <p>The review prioritizes official product pages, organizer documentation, help centers, terms and current event rulebooks. Third-party comparison articles are not used as the primary basis for capability claims. All public claims are treated as claims made by the provider unless independently validated.</p>
+    <div class="grid two">
+      <div><h3>Evidence labels</h3><p><span class="tag ok">Documented</span> A public official page or guide describes the capability or condition.</p><p><span class="tag partial">Partial / scope-dependent</span> Evidence exists, but may depend on a paid plan, event type, partner package or configuration.</p><p><span class="tag unknown">Not publicly documented</span> No sufficiently clear public evidence found. This does not mean the capability is unavailable.</p><p><span class="tag risk">Requires confirmation</span> A material issue should be resolved in writing before launch.</p></div>
+      <div><h3>Comparison discipline</h3><ul class="clean-list"><li>Platform audience counts are not directly comparable; providers define “member”, “builder”, “student” and “participant” differently.</li><li>Marketing reach is not a forecast of registrations or completed projects.</li><li>Enterprise-grade tools are not assumed to be included in free student accounts.</li><li>Where pricing is not public, the report says “quote required” rather than guessing.</li><li>Unknown items are marked unknown, not scored as missing.</li></ul></div>
+    </div>
+    <div class="note-box"><strong>Research boundary:</strong> this is desktop due diligence, not a product test, security audit, contract review or commercial quote. Platform UI, account permissions, current plan entitlements and sales terms can differ by organizer type. Re-check all material facts with the provider before signing or publishing the event.</div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="section-head"><div><div class="kicker">03 / Provider taxonomy</div><h2>Five names, three provider models</h2></div></div>
+  <div class="diagram">
+    <svg viewBox="0 0 1000 360" role="img" aria-label="Diagram mapping five providers into platform, opportunity marketplace, and managed community partner categories">
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#6d8797" stroke-width="1.4"/></marker></defs>
+      <rect x="18" y="18" width="964" height="70" rx="14" fill="#edf3f6" stroke="#d6e0e6"/>
+      <text x="500" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#19354b">THE HACKATHON OPERATING STACK</text>
+      <text x="500" y="67" text-anchor="middle" font-size="11" fill="#526574">Discovery → registration → teams → submissions → judging → results → reporting</text>
+      <path d="M500 88 V112 M170 112 H830 M170 112 V132 M500 112 V132 M830 112 V132" fill="none" stroke="#6d8797" stroke-width="1.6" marker-end="url(#arr)"/>
+      <rect x="28" y="134" width="284" height="194" rx="14" fill="#eaf1f9" stroke="#b7cce1"/>
+      <text x="170" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#214f7e">HACKATHON-NATIVE PLATFORMS</text>
+      <rect x="50" y="183" width="240" height="49" rx="9" fill="#fff" stroke="#bed0e0"/><text x="170" y="212" text-anchor="middle" font-size="15" font-weight="800" fill="#1a3b5b">Devfolio</text>
+      <rect x="50" y="245" width="240" height="49" rx="9" fill="#fff" stroke="#bed0e0"/><text x="170" y="274" text-anchor="middle" font-size="15" font-weight="800" fill="#1a3b5b">Devpost</text>
+      <text x="170" y="315" text-anchor="middle" font-size="10" fill="#536d83">Core workflow + projects + judging</text>
+      <rect x="358" y="134" width="284" height="194" rx="14" fill="#fff4df" stroke="#e8d4aa"/>
+      <text x="500" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#8b5a0e">OPPORTUNITY MARKETPLACE</text>
+      <rect x="380" y="203" width="240" height="57" rx="9" fill="#fff" stroke="#e8d4aa"/><text x="500" y="238" text-anchor="middle" font-size="17" font-weight="800" fill="#6f4a10">Unstop</text>
+      <text x="500" y="282" text-anchor="middle" font-size="10" fill="#806c4a">Reach + listings + assessment workflows</text>
+      <rect x="688" y="134" width="284" height="194" rx="14" fill="#f1ecf8" stroke="#d3c5e5"/>
+      <text x="830" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#5e4388">COMMUNITY / EVENT PARTNERS</text>
+      <rect x="710" y="183" width="240" height="49" rx="9" fill="#fff" stroke="#d3c5e5"/><text x="830" y="212" text-anchor="middle" font-size="15" font-weight="800" fill="#4d3a70">HackIndia</text>
+      <rect x="710" y="245" width="240" height="49" rx="9" fill="#fff" stroke="#d3c5e5"/><text x="830" y="274" text-anchor="middle" font-size="15" font-weight="800" fill="#4d3a70">WeMakeDevs</text>
+      <text x="830" y="315" text-anchor="middle" font-size="10" fill="#776b88">Audience + mentorship + event delivery</text>
+    </svg>
+    <div class="legend"><span>Core platform</span><span>Discovery and assessments</span><span>Managed partner model</span></div>
+  </div>
+  <div class="grid three" style="margin-top:13px">
+    <div class="card"><h3>Platform-first</h3><p class="small">You own the event and run operations. The provider supplies the software and possibly optional services.</p><p><strong>Devfolio · Devpost</strong></p></div>
+    <div class="card"><h3>Marketplace-first</h3><p class="small">The platform helps publish opportunities and reach students; advanced event execution may be plan-dependent.</p><p><strong>Unstop</strong></p></div>
+    <div class="card"><h3>Partner-first</h3><p class="small">The provider brings community, expertise and/or end-to-end event execution; platform details and commercials require discovery.</p><p><strong>HackIndia · WeMakeDevs</strong></p></div>
+  </div>
+  <div class="callout gold"><strong>Implication:</strong> a fair procurement decision should compare Devfolio vs Devpost for the system of record, Unstop for India-focused discovery, and HackIndia vs WeMakeDevs for partner value. A single five-way “winner” would hide these differences.</div>
+</section>
+
+<section id="reach">
+  <div class="section-head"><div><div class="kicker">04 / Public ecosystem signals</div><h2>Audience and reach metrics</h2></div><span class="tag partial">Provider-reported figures</span></div>
+  <p class="subtle">These figures are signals of potential discovery reach, not verified unique active users or expected registrations for this event. Definitions, time windows and deduplication methods are not standardized.</p>
+  <div class="grid five">
+    <div class="metric"><div class="num">56–57K+</div><div class="label">HackIndia builders</div><div class="note">About page displays 56K+; home page displays 57K+. [S01–S02]</div></div>
+    <div class="metric"><div class="num">200–250K+</div><div class="label">WeMakeDevs members</div><div class="note">Signup page says 200K+; current home page says 250K+. [S07–S08]</div></div>
+    <div class="metric"><div class="num">32M+</div><div class="label">Unstop students & freshers</div><div class="note">Platform-wide community claim; not hackathon-only participants. [S12]</div></div>
+    <div class="metric"><div class="num">950K+</div><div class="label">Devfolio builders</div><div class="note">Also reports 80K+ projects and 1,500+ hackathons. [S16]</div></div>
+    <div class="metric"><div class="num">6M+</div><div class="label">Devpost builders</div><div class="note">Current public hackathon product page claim; other Devpost copy still says 4M+. [S27]</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Additional publicly stated indicators</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Provider</th><th>Additional claim</th><th>How to interpret it</th><th>Evidence note</th></tr></thead>
+      <tbody>
+        <tr><td>HackIndia</td><td>3.1M+ developer reach (attributed on site to C# Corner); 5,000 colleges/universities; 350 AI & Web3 hackathons; 52+ cities; 13,000+ projects shipped.</td><td>Large India-oriented distribution narrative. “Reach” is not the same as active registered participants.</td><td>About and home pages; builder count differs by page. [S01–S02]</td></tr>
+        <tr><td>WeMakeDevs</td><td>40+ countries; 11 AI hubs; 300+ enterprises/startups; 400+ merged partner-repository PRs; 15,000+ GitHub stars after a hackathon; one cited partner event with 5,500+ participants and 7,000+ API signups.</td><td>Useful evidence of developer community and developer-tool engagement. Partner outcomes are provider-published case claims.</td><td>Current website and partner quote; member count differs between pages. [S07–S11]</td></tr>
+        <tr><td>Unstop</td><td>32M+ students and freshers (community claim).</td><td>Broad student/fresher marketplace. Opportunity and assessment totals are not hackathon counts.</td><td>About and homepage. Older about copy references close to 120K opportunities, indicating page-level metric drift. [S12–S13]</td></tr>
+        <tr><td>Devfolio</td><td>950K+ builders; 80K+ projects; 1,500+ hackathons worldwide.</td><td>Hackathon-native network with a substantial published project archive.</td><td>Public homepage/about copy; no independently audited user activity definition found. [S16]</td></tr>
+        <tr><td>Devpost</td><td>6M+ builders; 5–33% registration-to-project-submission conversion claim; examples of events with thousands of participants.</td><td>Global developer discovery and project showcase; conversion claim is provider marketing, not a guaranteed event result.</td><td>Current product page and organizer FAQ. Product copy has 4M+/6M+ variations. [S27–S28]</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note"><strong>Metric caution:</strong> Do not rank providers solely by headline member count. Ask for India-based monthly active builders, student percentage, reachable opt-in subscribers, past-event registrants, completed submissions, median registration-to-submission rate, and the promotional inventory included in the proposed package.</p>
+  </div>
+</section>
+
+<section id="matrix">
+  <div class="section-head"><div><div class="kicker">05 / Master comparison</div><h2>Detailed platform comparison matrix</h2></div></div>
+  <p class="subtle">The matrix is designed as a procurement checklist. “Not publicly documented” is deliberately different from “not supported”. Expand the provider-specific deep dives and confirm plan-level entitlements before relying on a feature.</p>
+  <div class="searchbar"><input id="matrixSearch" type="search" placeholder="Filter comparison rows (e.g. judging, CSV, price, teams)…" aria-label="Filter comparison rows"><button class="btn" onclick="document.getElementById('matrixSearch').value='';filterMatrix()">Clear filter</button></div>
+  <div class="table-wrap"><table id="masterMatrix">
+    <thead><tr><th>Evaluation dimension</th><th>HackIndia</th><th>WeMakeDevs</th><th>Unstop</th><th>Devfolio</th><th>Devpost</th></tr></thead>
+    <tbody>
+      <tr><td>Provider model</td><td><span class="cell"><b>Platform + event partner</b>India hackathon circuit with college/company partnership and end-to-end programme claims. [S01–S04]</span></td><td><span class="cell"><b>Community + managed partner</b>Global developer community; offers to organize virtual/in-person partner hackathons. [S07]</span></td><td><span class="cell"><b>Marketplace + event technology</b>Student opportunity platform with organizer publishing and employer workflows. [S12–S15]</span></td><td><span class="cell"><b>Hackathon-native platform</b>Organizer dashboard, applications, projects, judging and public event discovery. [S17–S24]</span></td><td><span class="cell"><b>Hackathon-native platform + services</b>Public hackathons, project management and marketing packages. [S25–S30]</span></td></tr>
+      <tr><td>Primary audience</td><td><span class="cell"><b>India</b>Students, developers, colleges, startups and enterprises.</span></td><td><span class="cell"><b>Global builders</b>Developer community across 40+ countries, with India activity.</span></td><td><span class="cell"><b>India-led student/fresher</b>Also employers, institutions and early-career talent.</span></td><td><span class="cell"><b>Developer communities</b>Students, universities, startups and technical communities.</span></td><td><span class="cell"><b>Global builders</b>Companies, universities, communities and student organizations.</span></td></tr>
+      <tr><td>Published scale indicator</td><td>56–57K+ builders; 5K colleges; 350 hackathons; 52+ cities; 3.1M+ developer reach claim. [S01–S02]</td><td>200–250K+ members; 40+ countries; 11 hubs; 300+ enterprise/startup claim. [S07–S08]</td><td>32M+ students/freshers. [S12]</td><td>950K+ builders; 80K+ projects; 1,500+ hackathons. [S16]</td><td>6M+ builders on current public page; some other copy says 4M+. [S27–S28]</td></tr>
+      <tr><td>Public organiser pricing</td><td><span class="tag unknown">Not public</span><br>Partner discussion required.</td><td><span class="tag unknown">Not public</span><br>Partner discussion required.</td><td><span class="tag ok">Free listing</span><br>College/student organizers can list unlimited opportunities free; paid organisation services are quote-based. [S13]</td><td><span class="tag ok">Student-run free</span><br>Public copy says absolutely free for student-run hackathons; company pricing via contact. [S16–S17]</td><td><span class="tag ok">Student-only free</span><br>Academic email verification required. Company online hackathons have a platform fee. [S26]</td></tr>
+      <tr><td>Self-serve event creation</td><td><span class="tag partial">Partial evidence</span><br>Partner/college workflow is public; organizer-console depth not documented.</td><td><span class="tag partial">Partial evidence</span><br>Event accounts and submissions exist; partner page emphasizes managed execution.</td><td><span class="tag ok">Documented</span><br>Host flow creates a microsite and rounds. [S13–S15]</td><td><span class="tag ok">Documented</span><br>Organizer dashboard and verification process. [S17–S20]</td><td><span class="tag ok">Documented</span><br>Separate student and company creation flows. [S25]</td></tr>
+      <tr><td>Public event page / microsite</td><td>Event pages with dates, venue/format, rules and track details. [S06]</td><td>Dedicated branded event pages with rules, schedule, prizes and submission flow. [S09–S11]</td><td>Customizable event microsite. [S13–S15]</td><td>Hosted hackathon microsite/subdomain; own website not mandatory. [S17]</td><td>Public hackathon page and project gallery. [S25–S27]</td></tr>
+      <tr><td>Virtual event support</td><td><span class="tag partial">Evidence on event/circuit</span><br>Virtual/event-specific details need confirmation. [S01, S03]</td><td><span class="tag ok">Documented</span><br>Current 4-day Winter Hacks event is fully online across India. [S09]</td><td><span class="tag ok">Documented</span><br>Online/virtual execution advertised; external rounds are possible. [S14–S15]</td><td><span class="tag ok">Documented</span><br>Online hackathon and online-with-review modes. [S18]</td><td><span class="tag ok">Documented</span><br>100% virtual hackathons supported. [S27]</td></tr>
+      <tr><td>Hybrid / in-person option</td><td>Campus circuit and in-person examples. [S02–S04]</td><td>In-person events in 11 cities claimed. [S07]</td><td>Online or on-ground execution; on-ground support depends on package. [S14]</td><td>Offline and online modes. [S18]</td><td>Online and in-person modes. [S26]</td></tr>
+      <tr><td>Registration management</td><td>Platform registration form and event listing shown. [S05–S06]</td><td>Account-based event check-in/registration; specifics vary by event. [S09]</td><td>Registration form, participant type and date/time fields. [S13–S15]</td><td>Application profiles, status filters and event dashboard. [S19–S20]</td><td>Registrant handling and CSV export. [S26, S29]</td></tr>
+      <tr><td>Custom registration questions</td><td>Public form asks institution, year, team details and skills; custom limits not documented. [S05]</td><td>Event-specific verification and profile requirements; customization depth to confirm. [S09–S10]</td><td>Registration details and opportunity forms documented; field limits to confirm. [S13]</td><td>Application forms and profile data; field configuration to confirm in setup. [S17, S20]</td><td>Custom submission questions are exportable; registration custom-field limits to confirm. [S29]</td></tr>
+      <tr><td>Eligibility verification</td><td>General terms: 16+ or parental consent; enrolled or recent graduate. [S05]</td><td>Winter Hacks: India university student, 18+, verified enrollment via AWS Builder Center/SheerID. Event-specific. [S10]</td><td>Organizer sets eligibility; specific controls depend on event setup.</td><td>Application review and organizer-set rules; student organizer verification and platform verification. [S17–S18]</td><td>Student-only free license requires verified academic email; event reviewed against category. [S26]</td></tr>
+      <tr><td>Team creation / join</td><td>Participant flow includes creating/joining teams. [S03]</td><td>Winter Hacks allows solo or teams of 1–4; event rules define team behavior. [S09–S10]</td><td>Team workflows visible on live event examples; exact organizer controls to test. [S15]</td><td>Team formation and invite codes; rules differ by mode. [S18, S21]</td><td>Team formation and team-up requests; Discord also supports team matching. [S27]</td></tr>
+      <tr><td>Team size constraints</td><td>Terms say 2–4 unless event-specific rules differ; some event pages show other limits. Confirm per event. [S05–S06]</td><td>1–4 for Winter Hacks; do not assume every event uses same rule. [S09]</td><td>Set per opportunity/event; confirm minimum/maximum and cross-institution behavior.</td><td>Set by event; verify setup constraints and team-switch process. [S18, S21]</td><td>Configurable event rules; confirm exact solo/team settings.</td></tr>
+      <tr><td>Application review / waitlist</td><td>Registration subject to availability and organizer acceptance; a formal waitlist console is not publicly documented. [S05]</td><td>Student verification and event check-in are documented for the current tour; organizer review queues are not public. [S10]</td><td>Applicant tracking and AI screening described for employer workflows; free student event controls to verify. [S14]</td><td>Accept, reject and waitlist states with filters are documented. [S25]</td><td>Public registration is documented; application-review and waitlist depth to confirm.</td></tr>
+      <tr><td>Attendance / check-in</td><td>Attendance expected under participant terms; system check-in details to confirm. [S05]</td><td>Event check-in and student verification required on current Winter Hacks. [S09–S10]</td><td>Round/stage participation states are supported; live event check-in to test. [S13–S15]</td><td>RSVP/check-in is part of application-review mode; not required in open online mode. [S18]</td><td>Participant and team state workflows exist; dedicated check-in flow to confirm.</td></tr>
+      <tr><td>Anti-cheating / proctoring</td><td>Originality and project rules exist; technical proctoring not publicly documented.</td><td>Repository-history/originality rules are explicit for current events; live proctoring not documented. [S10]</td><td>Online proctoring and AI assessment tools are described for coding assessments; project-hackathon coverage may differ. [S14–S15]</td><td>Review and eligibility controls documented; automated proctoring not confirmed.</td><td>Submission screening/eligibility checks are offered in service packages; automated proctoring not confirmed. [S27–S28]</td></tr>
+      <tr><td>UTM / marketing attribution</td><td>Detailed partner analytics claimed; public UTM field-level reporting not found. [S04]</td><td>Impact claims include signups and GitHub outcomes; UTM dashboard not public. [S07]</td><td>Outreach and real-time campaign insights are described; precise UTM export not public. [S14]</td><td>Application source reporting not confirmed in reviewed docs.</td><td>UTM and initial-referrer conversion reports documented. [S30]</td></tr>
+      <tr><td>Public project archive / portfolio</td><td>Project showcases and winners are featured on event pages. [S02–S03]</td><td>Projects, public repositories and event project galleries are visible in past-event pages. [S10–S11]</td><td>Opportunity results and participant profiles exist; a persistent public hackathon project gallery is not clearly documented.</td><td>Published projects appear on event microsite and can link to participant portfolios. [S22, S34]</td><td>Public project pages and project discovery are core parts of the platform. [S27–S28]</td></tr>
+      <tr><td>Organizer roles / collaboration</td><td>Partner and campus stakeholders are described; granular dashboard roles not public.</td><td>Co-organizing/partner roles need confirmation; no public permissions matrix found.</td><td>Organizer dashboard and team collaboration claims; granular role permissions to confirm.</td><td>Organizer, co-organizer, judge and lineup workflows are visible; permission boundaries to test. [S20, S23]</td><td>Organizer/admin and judge roles exist; exact role permissions to verify.</td></tr>
+      <tr><td>Paid registration / payment handling</td><td>Some event pages are free; organizer billing and participant payment rails are not documented as a standard feature. [S06]</td><td>Current Winter Hacks is free to enter; payment/paid-entry support not established. [S09]</td><td>Paid opportunities are available in organisation-led workflows; fee and payout mechanics require sales confirmation. [S13]</td><td>Student-run platform access is free; participant ticketing/payment handling not confirmed. [S16–S17]</td><td>Company online event hosting has a platform fee; participant ticketing/payout mechanics not established by the cited docs. [S26]</td></tr>
+      <tr><td>Accessibility / mobile UX</td><td><span class="tag unknown">Not publicly assessed</span><br>Require keyboard/mobile trial.</td><td><span class="tag unknown">Not publicly assessed</span><br>Require keyboard/mobile trial.</td><td><span class="tag unknown">Not publicly assessed</span><br>Require keyboard/mobile trial.</td><td><span class="tag unknown">Not publicly assessed</span><br>Require keyboard/mobile trial.</td><td><span class="tag unknown">Not publicly assessed</span><br>Require keyboard/mobile trial.</td></tr>
+      <tr><td>Uptime / incident SLA</td><td><span class="tag unknown">Not public</span><br>Ask for event-day escalation and incident plan.</td><td><span class="tag unknown">Not public</span><br>Ask for event-day escalation and incident plan.</td><td><span class="tag unknown">Not public</span><br>Ask for event-day escalation and incident plan.</td><td><span class="tag unknown">Not public</span><br>Ask for event-day escalation and incident plan.</td><td><span class="tag unknown">Not public</span><br>Ask for event-day escalation and incident plan.</td></tr>
+      <tr><td>Round / stage model</td><td>Event circuit describes registration, prep, hackathon, judging and follow-up. [S03]</td><td>Multi-event tour/check-in plus event-specific schedules and rules. [S09–S10]</td><td>Rounds & Stages with quiz, submission and external rounds. [S13–S15]</td><td>Modes for open online, application-review online and offline. [S18]</td><td>Public hackathon lifecycle; custom round/stage mechanics to confirm.</td></tr>
+      <tr><td>Project / file submission</td><td>Event-specific submission workflows; at least one official GitHub submission workflow. [S06]</td><td>Event-specific submission form; Winter rules require public repo, demo video and write-up. [S10–S11]</td><td>Submissions through Unstop or an external site; coding assessment submissions also supported. [S13–S15]</td><td>Project editor, project metadata, links, media and team submission. [S21–S22]</td><td>Project submission platform and submission export. [S27, S30]</td></tr>
+      <tr><td>GitHub / repository evidence</td><td>GitHub workflow appears in a specific 2026 event; ask if standard. [S06]</td><td>Public repository required in current AWS tour rules. [S10]</td><td>External repository links can be collected; native GitHub validation not publicly confirmed.</td><td>Project links/technology details available; native repository validation not confirmed. [S22]</td><td>Project submission supports linked project information; native GitHub validation to confirm.</td></tr>
+      <tr><td>Demo video / presentation</td><td>Some event submissions request demo video and final showcase. [S06]</td><td>Current Winter event requires demo video; no live demo/call in that event. [S10]</td><td>Can configure deliverables / submission rounds; exact media controls to confirm. [S13–S15]</td><td>Project details support video and media; presentation mode depends on event operations. [S22]</td><td>Project submissions and demos; live judging logistics vary by event. [S26]</td></tr>
+      <tr><td>Built-in judging</td><td>Expert panels and public criteria described; organizer-side tool detail is limited. [S02–S03]</td><td>Panel scoring on event criteria described; current event scores not published. [S10]</td><td>Evaluation functions for coding assessments and online challenges; product-project judging depth to verify. [S14–S15]</td><td><span class="tag ok">Strongly documented</span><br>Online, offline and sponsor judging modes. [S23]</td><td><span class="tag ok">Documented</span><br>Online judging against common criteria; assigned-project workflows. [S27]</td></tr>
+      <tr><td>Judge assignment / permissions</td><td>Panel is described; assignment controls not public.</td><td>Judge panel published for current event; assignment interface not public. [S11]</td><td>Assessment evaluation roles exist; external judge workflow for project demos to verify.</td><td>Judge lineup, duration settings and allotment/rooms documented. [S23]</td><td>Judge access and scoring supported; assignment and role controls to verify per plan. [S26]</td></tr>
+      <tr><td>Scoring rubric / score export</td><td>Criteria published on example events; export not public. [S06]</td><td>Same panel and event-specific criteria; scores not public on Winter Hacks. [S10]</td><td>Evaluation fields and results exist for assessment rounds; project rubric detail to verify. [S15]</td><td>Judging stats and project score CSV documented. [S23]</td><td>Shared rubric, scores and judging support; export details to verify. [S26]</td></tr>
+      <tr><td>Leaderboard / results</td><td>Results/winners and project showcase on event pages; leaderboard configuration not public. [S03, S06]</td><td>Winners announced on event page/email; no public scores in cited Winter event. [S10]</td><td>Live leaderboards and result declaration described. [S14–S15]</td><td>Leaderboard and results tools appear in organizer docs. [S20, S23]</td><td>Winner announcement and project gallery; exact leaderboard customization to verify.</td></tr>
+      <tr><td>Participant announcements</td><td>Communication channels described; central organizer console not documented. [S03]</td><td>Event page, rules and event communications are present; broadcast tooling not publicly documented.</td><td>Opportunity page and organizer process; messaging scope to verify.</td><td>Announcements through Emails tab; templates and test/preview support. [S24]</td><td>Participant communications supported as part of platform functionality. [S26]</td></tr>
+      <tr><td>Community / team-matching channel</td><td>Forums, community support and event networks described. [S03]</td><td>Community accounts, hubs and event ecosystem; communication tools vary. [S07–S10]</td><td>Platform community and participant dashboard; dedicated event chat to verify.</td><td>Dedicated Discord channel recommended for university organizers. [S17]</td><td>Team-up requests and dedicated Discord channel. [S26]</td></tr>
+      <tr><td>Mentor coordination</td><td>Industry mentors and pre-event workshops described. [S02–S03]</td><td>Mentors/technical sessions are core to partner events; availability depends on scope. [S07, S09]</td><td>Employer-led support and consultation; mentor workflow to confirm. [S14]</td><td>Mentors can be added to event ecosystem; formal mentor scheduling to verify.</td><td>Project management services can support event execution; mentor scheduling to confirm. [S26]</td></tr>
+      <tr><td>Organizer dashboard</td><td>Public builder and event process documented; detailed admin interface unclear.</td><td>Event operations and participant platform visible; organiser-console controls unclear.</td><td>Organizer publishing workflow and campaign/assessment dashboard described. [S13–S15]</td><td><span class="tag ok">Documented</span><br>Active, past and draft hackathons; dashboard tabs. [S19–S20]</td><td><span class="tag ok">Documented</span><br>Manage area, Metrics and submission/registrant reports. [S26–S30]</td></tr>
+      <tr><td>Analytics / demographics</td><td>Detailed analytics and reporting claimed for partner programmes; field-level catalogue not public. [S04]</td><td>Impact metrics (stars, PRs, signups) promoted; organizer dashboard reports not public. [S07]</td><td>Real-time event/assessment metrics advertised; plan-specific scope to confirm. [S14]</td><td>Daily application/project stats plus institution, field-of-study, graduation year and gender distribution. [S20]</td><td>Projects, registrants, country, conversion and progress exports. [S28–S30]</td></tr>
+      <tr><td>CSV / data export</td><td><span class="tag unknown">Not public</span><br>Ask for CSV schema and bulk export rights.</td><td><span class="tag unknown">Not public</span><br>Ask for registrant/submission export.</td><td><span class="tag partial">Confirm</span><br>Employer analytics described; free student-listing exports not documented.</td><td>Project scores CSV and project data export; paid Google Sheets sync. [S23, S25]</td><td>CSV exports across five categories; PII can be excluded from some reports. [S29–S30]</td></tr>
+      <tr><td>Integrations / APIs</td><td>GitHub workflow in at least one event; general public API docs not found. [S06]</td><td>GitHub-first submissions; AWS Builder Center verification in current tour; API surface not public. [S09–S10]</td><td>External rounds/sites supported; API/webhook scope not verified. [S15]</td><td>Apply with Devfolio integration; Google Sheet sync is paid feature. [S17, S25]</td><td>Tracking pixel in marketing package; custom analytics/integrations to confirm. [S25–S27]</td></tr>
+      <tr><td>Certificates</td><td>Certificates included in campus event pitch. [S01]</td><td>Certificates not confirmed as a standard organizer feature.</td><td>Certificate/result issuance mentioned in employer hosting page; free student listing details to confirm. [S14]</td><td>Certificate options / automation not confirmed in reviewed official docs.</td><td>Certificate automation not confirmed in reviewed official docs.</td></tr>
+      <tr><td>Prize fulfilment</td><td>Prizes and recognition part of end-to-end partner proposition; actual payer/administrator must be written into contract. [S02]</td><td>Event partner rules and sponsor prizes; current event specifies cash / AWS credits; fulfilment roles need confirmation. [S09–S10]</td><td>Offers certificates/results and employer outcomes; cash-prize administration to confirm. [S14]</td><td>Judging and sponsor tracks; prize fulfilment owner to confirm.</td><td>Independent organizers own prize fulfilment; Devpost-managed events may have Devpost administer cash prizes. [S31]</td></tr>
+      <tr><td>Project IP / publicity rights</td><td>Terms say project ownership stays with participants; non-exclusive promotional showcase licence. [S05]</td><td>Winter rules say participant retains project rights while granting WeMakeDevs/AWS project-showcase permission. [S10]</td><td>Event-specific terms control; review IP clauses and sponsor licences.</td><td>Review platform terms and event rules; exact rights should be checked before launch.</td><td>Review platform terms and event rules; exact rights should be checked before launch.</td></tr>
+      <tr><td>Organizer support</td><td>End-to-end support and college partnership presented as core proposition. [S02–S04]</td><td>Partner-led hackathon design and execution; meeting-based sales/partner model. [S07]</td><td>Dedicated support described for managed employer programmes; student listing support level to verify. [S14]</td><td>University setup and verification; dedicated support terms to confirm. [S17]</td><td>Optional PM/marketing packages from light support to full-service delivery. [S26–S27]</td></tr>
+      <tr><td>Event duration pattern</td><td>Official model describes 24–48 hours of building. [S02–S03]</td><td>Current example is a four-day online build; duration is event-specific. [S09]</td><td>Flexible multi-round opportunities; duration is organizer-defined.</td><td>Mode supports online; no standard public duration recommendation found.</td><td>Devpost says public online events typically run 6–8 weeks; not a hard technical limit. [S26]</td></tr>
+      <tr><td>Brand / custom domain</td><td>Partner event pages; exact white-label/custom-domain rights not documented.</td><td>Event branding and dedicated event pages; white-label rights not documented.</td><td>Custom branded microsite documented. [S14]</td><td>Hosted subdomain and own website integration; branding/MoU obligations apply. [S17]</td><td>Public event page; custom brand experience/service scope varies by package.</td></tr>
+      <tr><td>Organizer data control</td><td><span class="tag risk">Confirm</span><br>Access, export, retention, deletion and sponsor sharing require written answer.</td><td><span class="tag risk">Confirm</span><br>Same; current event uses an additional identity verification provider.</td><td><span class="tag risk">Confirm</span><br>Clarify free vs paid data access and marketing consent.</td><td><span class="tag partial">Partial</span><br>Some exports documented; PII and paid sync controls need verification.</td><td><span class="tag ok">More documented</span><br>CSV exports and PII exclusion options documented for reports. [S29–S30]</td></tr>
+      <tr><td>Security / compliance evidence</td><td>Terms and privacy policy exist; technical security attestations not reviewed.</td><td>Terms/privacy and event-specific verification; security attestations not reviewed.</td><td>Privacy policy exists; organizer data processing/security documentation to request.</td><td>Privacy policy exists; DPA, retention and security attestations to request.</td><td>Organizer help docs describe PII controls; DPA and security package still to request. [S30]</td></tr>
+      <tr><td>Best role in proposed event</td><td><b>India event partner / co-host</b> if service scope and value are competitive.</td><td><b>Builder community / sponsor activation partner</b> if global technical reach matters.</td><td><b>India discoverability and registrations</b>; test if it can be sole system.</td><td><b>Primary event platform candidate</b> for student-led, technical online hackathon.</td><td><b>Primary event platform candidate</b> where student-only free licence and reporting matter.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="table-note">Legend: “Documented” means supported by public official material; “Partial” means scope-dependent or incomplete evidence; “Not public” means no clear public documentation was found during this review. Some cells link to source IDs in the source register below.</p>
+</section>
+
+<section id="operations">
+  <div class="section-head"><div><div class="kicker">06 / Lifecycle analysis</div><h2>How each provider maps to the operating workflow</h2></div></div>
+  <div class="card">
+    <h3>Expected event operating workflow</h3>
+    <div class="flow">
+      <div class="flow-step"><span class="n">01</span><strong>Discover</strong><small>Listing, community promotion, sponsor outreach and landing page.</small></div>
+      <div class="flow-step"><span class="n">02</span><strong>Register</strong><small>Profile, eligibility, consent, team and institution data.</small></div>
+      <div class="flow-step"><span class="n">03</span><strong>Build</strong><small>Announcements, mentors, support, schedule and rules.</small></div>
+      <div class="flow-step"><span class="n">04</span><strong>Submit & judge</strong><small>Repo, demo, write-up, rubric, judge allocation and scores.</small></div>
+      <div class="flow-step"><span class="n">05</span><strong>Close & report</strong><small>Winners, prizes, certificates, exports, impact report and retention.</small></div>
+    </div>
+    <h3 style="margin-top:23px">Main workflow trade-offs</h3>
+    <div class="columns">
+      <div><h4>Devfolio vs Devpost</h4><p>Both are designed around hackathon workflows. Devfolio’s official documentation is unusually explicit about organizer tabs, team/project administration, online/offline/sponsor judging and score exports. Devpost’s documentation is stronger on reporting categories, conversion analytics, PII control and the distinction between platform-only support and managed service packages. [S19–S30]</p></div>
+      <div><h4>Unstop vs partner operators</h4><p>Unstop can create a branded opportunity page and rounds, including external submission stages and coding assessments. HackIndia and WeMakeDevs provide partner/community value beyond software, but the exact organizer-side data model, judge console and deliverable ownership should be negotiated. [S03–S15]</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Operational design recommendation</h3>
+    <p>Use a single source of truth for registrations, teams, project submissions and final scores. If the event is listed on more than one marketplace, every listing should link to the same registration endpoint; do not collect separate registrant lists on five portals.</p>
+    <ul class="checklist">
+      <li><input type="checkbox" id="op1"><label for="op1">One canonical event page and event slug.</label></li>
+      <li><input type="checkbox" id="op2"><label for="op2">One authoritative registration and eligibility record.</label></li>
+      <li><input type="checkbox" id="op3"><label for="op3">One submission deadline and one canonical submission repository/form.</label></li>
+      <li><input type="checkbox" id="op4"><label for="op4">One scoring system and an auditable results export.</label></li>
+      <li><input type="checkbox" id="op5"><label for="op5">A documented process for duplicate registrations, team changes and late/failed submissions.</label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="platforms">
+  <div class="section-head"><div><div class="kicker">07 / Provider analysis</div><h2>Provider-by-provider assessment</h2></div></div>
+  <div class="card platform hackindia">
+    <div class="platform-top"><div><h3>1. HackIndia</h3><div class="platform-sub">India-focused hackathon ecosystem · college and company partnership</div></div><span class="tag partial">Partner-first / hybrid</span></div>
+    <div class="fact-list">
+      <div class="fact"><strong>56–57K+</strong><span>Builders shown across official pages</span></div><div class="fact"><strong>5,000</strong><span>Universities and colleges claimed</span></div><div class="fact"><strong>350</strong><span>AI and Web3 hackathons claimed</span></div><div class="fact"><strong>52+</strong><span>Cities across India</span></div>
+    </div>
+    <p><strong>What it appears to be:</strong> more than a listing portal. HackIndia positions itself as an India-wide innovation circuit and offers to work with colleges and companies across challenge design, outreach, mentors, judging, prizes, certificates and follow-up. Its official operating rhythm describes announcement/registration 2–3 weeks before, pre-event workshops 1–2 weeks before, a 24–48-hour build event and judging/awards. [S01–S04]</p>
+    <div class="columns"><div><h4>Strengths</h4><ul class="clean-list"><li>Clear India-specific college and city network proposition.</li><li>Partner support spanning challenge design, mentorship, judging and event execution.</li><li>Event pages show participant registration, team information and defined tracks.</li><li>Terms state that participant-created projects remain participant IP, with a non-exclusive promotional showcase licence. [S05–S06]</li></ul></div><div><h4>Gaps / risks to resolve</h4><ul class="clean-list"><li>No public organizer price card or standard package scope was identified.</li><li>Detailed organizer dashboard, judge assignment, score export and CSV schema are not clearly documented.</li><li>Public builder counts differ (56K+ vs 57K+); “3.1M developer reach” is distinct from registered builders.</li><li>General terms and event-specific rules can differ on team size; confirm the exact rulebook for the proposed event.</li></ul></div></div>
+    <div class="callout"><strong>Best potential role:</strong> India-focused co-host or event-operations partner where the college network, mentor/judge access and end-to-end support justify the commercial and governance terms.</div>
+    <p class="small"><strong>Before selection:</strong> request a sample organizer dashboard, sample post-event analytics report, detailed scope of work, price breakdown, participant-data access rules, prize owner, certificate process, virtual-event support plan and named operational contact.</p>
+    <p class="small">Official references: <a href="https://hackindia.org/" target="_blank" rel="noopener">home</a> · <a href="https://hackindia.org/about" target="_blank" rel="noopener">about / metrics</a> · <a href="https://hackindia.org/how-it-works" target="_blank" rel="noopener">how it works</a> · <a href="https://hackindia.org/colleges" target="_blank" rel="noopener">college partnerships</a> · <a href="https://hackindia.org/terms" target="_blank" rel="noopener">terms</a>.</p>
+  </div>
+  <div class="card platform wmd">
+    <div class="platform-top"><div><h3>2. WeMakeDevs</h3><div class="platform-sub">Global builder community · managed hackathons · developer-tool engagement</div></div><span class="tag partial">Community / partner-first</span></div>
+    <div class="fact-list">
+      <div class="fact"><strong>200–250K+</strong><span>Members: signup page vs home page mismatch</span></div><div class="fact"><strong>40+</strong><span>Countries reached</span></div><div class="fact"><strong>11</strong><span>AI hubs; events also listed across 11 cities</span></div><div class="fact"><strong>400+</strong><span>Merged partner-repository PRs claimed</span></div>
+    </div>
+    <p><strong>What it appears to be:</strong> a developer community and hackathon operator. Its partner proposition is explicit: an organization shares its goals and WeMakeDevs will organize an in-person or virtual hackathon. The website promotes community reach, developer-tool usage, GitHub activity and partner outcomes. [S07–S11]</p>
+    <p><strong>Current event evidence:</strong> Winter Hacks, part of the Bharat Builds Tour with AWS Builder Center, is scheduled for 17–20 December 2026, online across India. Its event-specific rules allow individuals or teams of 1–4, require university-student status in India and age 18+, and use AWS Builder Center/SheerID enrollment verification. Its submission requires a public repository, a demo video and a write-up; the published rules say judging is based on the submission, with no live demo/call for that event. [S09–S10]</p>
+    <div class="columns"><div><h4>Strengths</h4><ul class="clean-list"><li>Strong developer community and international reach story.</li><li>Demonstrated capability to operate online, multi-day technical challenges.</li><li>Open-source contribution and tool-adoption focus may attract serious builders.</li><li>Partner event format can bundle challenge framing, learning resources, mentors, sponsors and visibility.</li></ul></div><div><h4>Gaps / risks to resolve</h4><ul class="clean-list"><li>Partner page is meeting-led; no public standard organizer price or package sheet found.</li><li>Self-serve organizer administration, bulk export, judge assignment and scoring dashboard are not publicly described in comparable detail to Devfolio/Devpost.</li><li>Member count varies between 200K+ and 250K+ across official surfaces.</li><li>Current event’s student verification and eligibility are event-specific and should not be assumed to apply to every WMD programme.</li></ul></div></div>
+    <div class="callout"><strong>Best potential role:</strong> community/reach partner or co-organizer for a developer-tool, open-source or globally distributed build challenge. For a Cyber Nexus event, assess whether the community can reach cybersecurity, DFIR, blockchain and IoT builders specifically — not only AI/tooling audiences.</div>
+    <p class="small"><strong>Before selection:</strong> ask whether WMD is a co-organizer, promoter or full-service operator; what event software is included; who owns registration data; how submissions/judging are managed; whether mentors and judges are committed; and what deliverables/guarantees are included in the quote.</p>
+    <p class="small">Official references: <a href="https://www.wemakedevs.org/" target="_blank" rel="noopener">home / partner programme</a> · <a href="https://www.wemakedevs.org/sign-up" target="_blank" rel="noopener">account/community claims</a> · <a href="https://www.wemakedevs.org/aws/winter" target="_blank" rel="noopener">Winter Hacks</a> · <a href="https://www.wemakedevs.org/aws/winter/rules" target="_blank" rel="noopener">Winter Hacks rules</a>.</p>
+  </div>
+  <div class="card platform unstop">
+    <div class="platform-top"><div><h3>3. Unstop</h3><div class="platform-sub">Student/fresher opportunity marketplace · event and assessment workflows</div></div><span class="tag ok">India distribution candidate</span></div>
+    <div class="fact-list">
+      <div class="fact"><strong>32M+</strong><span>Students and freshers community claim</span></div><div class="fact"><strong>India-wide</strong><span>Students and early-career talent across institutions and domains</span></div><div class="fact"><strong>Marketplace</strong><span>Competitions, hackathons, assessments and career opportunities</span></div><div class="fact"><strong>Multi-format</strong><span>Student, fresher and employer-facing workflows</span></div>
+    </div>
+    <p><strong>What it appears to be:</strong> a large student opportunity platform that includes competitions and hackathons alongside assessments, jobs, internships and learning. Its organizer FAQ says college/student organizers can list unlimited opportunities for free. Listings begin in private/invite-only mode and become public after admin approval. [S12–S15]</p>
+    <p><strong>Workflow evidence:</strong> organizers can create an opportunity microsite, configure registration, create multiple rounds and choose submission types such as “Submissions through Unstop”. Unstop’s organizer guide also describes external rounds, coding challenges, evaluation, proctoring, leaderboards and result declaration. Its employer-focused hackathon offering describes branded pages, outreach, screening, live analytics, virtual demo days and support; do not assume all enterprise features are included in a free student listing. [S13–S15]</p>
+    <div class="columns"><div><h4>Strengths</h4><ul class="clean-list"><li>Very strong India student/fresher discovery proposition.</li><li>Free unlimited opportunity listings for college/student organizers, subject to platform rules and approval.</li><li>Round/stage configuration and submission workflows.</li><li>Potentially useful for campus-to-campus promotion and participant acquisition.</li></ul></div><div><h4>Gaps / risks to resolve</h4><ul class="clean-list"><li>Need to test project-style submissions (repository, demo, architecture, video) rather than assume coding-assessment functionality covers project judging.</li><li>Team formation and judge scoring controls need a live organizer walkthrough.</li><li>Clarify which analytics, exports, proctoring, outreach and support features are part of a free student organizer account.</li><li>Do not confuse opportunity-listing scale with completed hackathon-project volume.</li></ul></div></div>
+    <div class="callout"><strong>Best potential role:</strong> national India discovery channel and potentially a complete organizer platform if the project submission, team and judging flows pass a real pilot. A sensible default is to list on Unstop and route participants to the single selected system of record.</div>
+    <p class="small"><strong>Before selection:</strong> create a test opportunity and prove custom fields, team invitations, repo/video links, submission lock, judge scoring, result declaration, CSV export, organizer collaboration and support response under the student account type.</p>
+    <p class="small">Official references: <a href="https://unstop.com/about/amp" target="_blank" rel="noopener">about / audience</a> · <a href="https://unstop.com/faq/organizers/General" target="_blank" rel="noopener">organizer FAQ</a> · <a href="https://unstop.com/blog/organizing-a-hackathon-on-unstop" target="_blank" rel="noopener">hackathon organizer guide</a> · <a href="https://unstop.com/blog/guide-to-organizing-coding-assessment" target="_blank" rel="noopener">coding assessment guide</a>.</p>
+  </div>
+  <div class="card platform devfolio">
+    <div class="platform-top"><div><h3>4. Devfolio</h3><div class="platform-sub">Hackathon-native platform · university and community organizer workflows</div></div><span class="tag ok">Primary platform shortlist</span></div>
+    <div class="fact-list">
+      <div class="fact"><strong>950K+</strong><span>Builders shown on official homepage</span></div><div class="fact"><strong>80K+</strong><span>Projects</span></div><div class="fact"><strong>1,500+</strong><span>Hackathons worldwide</span></div><div class="fact"><strong>Free*</strong><span>Student-run hackathons; verify current eligibility and MoU</span></div>
+    </div>
+    <p><strong>What it appears to be:</strong> a focused hackathon platform with a mature organizer guide. Organizers create a draft in the dashboard, select student or company/community setup, complete the event details, submit for verification and, for university organizers, complete the MoU/branding steps. Devfolio also recommends a dedicated Discord channel and “Apply with Devfolio” integration on the event website. [S17–S18]</p>
+    <div class="columns"><div><h4>Strengths</h4><ul class="clean-list"><li>Three event modes: online, online with application review, and offline.</li><li>Organizer dashboard with active, past and draft events, plus review, team, projects and email tabs.</li><li>Online, offline and sponsor judging; judges can be assigned and allotted, with judging stats and project-score CSV.</li><li>Daily application and project statistics, institution/field/graduation-year breakdowns.</li><li>Announcement templates and email reminders; project export; public project microsite.</li><li>Student-run hackathon is advertised as absolutely free; university setup guide also specifies verification and MoU. [S16–S18]</li></ul></div><div><h4>Gaps / risks to resolve</h4><ul class="clean-list"><li>Student-run free entitlement should be confirmed for a national event run by a university club and whether every optional feature is included.</li><li>Google Sheets live sync is marked as a paid feature; avoid assuming it is included in the free tier.</li><li>Organizers must understand the team/application state rules: in online modes, changing a team after application can require withdrawing and reapplying.</li><li>Project submission is team-admin controlled; plan participant instructions around this. [S34]</li><li>Public builder totals are provider claims, and student-only event restrictions / participant eligibility must be written into rules.</li></ul></div></div>
+    <div class="callout"><strong>Best potential role:</strong> leading system-of-record candidate for a student-led, technical online hackathon where organizer-side registration, teams, project management, online judging and sponsor tracks matter.</div>
+    <p class="small"><strong>Before selection:</strong> request confirmation of free student-run status for Cyber Nexus/Woxsen; sample MoU; judge account walkthrough; CSV field schema; team-change and late-submission behavior; feature availability; and support contact/SLA.</p>
+    <p class="small">Official references: <a href="https://devfolio.co/" target="_blank" rel="noopener">home / builder metrics</a> · <a href="https://guide.devfolio.co/docs/guide/set-up-your-first-hackathon-on-devfolio" target="_blank" rel="noopener">setup</a> · <a href="https://guide.devfolio.co/docs/guide/setting-up-a-hackathon-for-universities" target="_blank" rel="noopener">university setup</a> · <a href="https://guide.devfolio.co/docs/guide/organizer-dashboard" target="_blank" rel="noopener">dashboard</a> · <a href="https://guide.devfolio.co/docs/guide/organizer-judging" target="_blank" rel="noopener">judging</a>.</p>
+  </div>
+  <div class="card platform devpost">
+    <div class="platform-top"><div><h3>5. Devpost</h3><div class="platform-sub">Global hackathon platform · project gallery · analytics and optional managed services</div></div><span class="tag ok">Primary platform shortlist</span></div>
+    <div class="fact-list">
+      <div class="fact"><strong>6M+</strong><span>Builders claimed on current public hackathon product page</span></div><div class="fact"><strong>5–33%</strong><span>Provider-stated registration-to-project-submission conversion range</span></div><div class="fact"><strong>5 exports</strong><span>Projects, registrants, country, conversion and progress</span></div><div class="fact"><strong>Free*</strong><span>Verified student organization + student-only event</span></div>
+    </div>
+    <p><strong>What it appears to be:</strong> a global hackathon platform where public hackathons, event pages, projects, teams and judging are central. Devpost explicitly supports fully virtual events. Its organizer FAQ distinguishes public hackathon software from optional project-management and marketing services. Independent organizers remain responsible for running the event, selecting winners and delivering prizes unless the event is specifically marked “Managed by Devpost”. [S25–S31]</p>
+    <div class="columns"><div><h4>Strengths</h4><ul class="clean-list"><li>Student organizations can host student-only events free, including online, after academic email verification and platform review.</li><li>Online hackathons are supported; Devpost says public online events commonly run 6–8 weeks (a planning pattern, not a platform hard limit).</li><li>Registration, team formation, project submissions, judging, communication and reporting are core platform capabilities.</li><li>Five analytics/export categories include country, conversion and progress; reports can include or exclude PII.</li><li>Optional Basic/Mid/Full project management and Basic/Mid/Full/Max marketing tiers are available for public events.</li></ul></div><div><h4>Gaps / risks to resolve</h4><ul class="clean-list"><li>The free student license is conditional: student organization, student-only event and verified academic email. [S26]</li><li>Company/organization public online hackathons have a platform fee; quote required.</li><li>Managed services and marketing can increase cost substantially; packages are not priced on the public FAQ.</li><li>Devpost’s public builder count appears as both 4M+ and 6M+ in different copy; avoid treating either as an audited active-user figure.</li><li>Check whether a short 24–48-hour online format is operationally ideal given Devpost’s stated 6–8-week norm for public online events.</li></ul></div></div>
+    <div class="callout"><strong>Best potential role:</strong> strong alternative to Devfolio where global project showcase, analytics exports, country/referrer/conversion reporting and the free student-only licence are the deciding factors.</div>
+    <p class="small"><strong>Before selection:</strong> get written confirmation of student licence eligibility for the organizing entity and participant population; confirm whether a 48-hour format is suitable; test custom submission forms, judging, PII export controls, prize workflows, project visibility and marketing support prices.</p>
+    <p class="small">Official references: <a href="https://devpost.com/" target="_blank" rel="noopener">Devpost</a> · <a href="https://help.devpost.com/article/127-how-do-i-create-a-hackathon" target="_blank" rel="noopener">create / eligibility / pricing</a> · <a href="https://info.devpost.com/faqs-organizers" target="_blank" rel="noopener">organizer FAQ</a> · <a href="https://help.devpost.com/article/96-metrics-and-reports" target="_blank" rel="noopener">metrics and reports</a>.</p>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="section-head"><div><div class="kicker">08 / Scenario fit</div><h2>Which provider fits which goal?</h2></div></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Organizing objective</th><th>Best-fit option(s)</th><th>Why</th><th>What to validate</th></tr></thead>
+    <tbody>
+      <tr><td>Run a student-led technical hackathon with built-in submissions and judging</td><td><b>Devfolio / Devpost</b></td><td>Both have dedicated hackathon workflows; both advertise free student-event paths with different eligibility conditions.</td><td>Free entitlement, participant eligibility, judging, team constraints, support, exports.</td></tr>
+      <tr><td>Maximize India-wide student discovery</td><td><b>Unstop</b>; also HackIndia</td><td>Unstop has a broad student/fresher opportunity audience; HackIndia promotes college/city and developer reach.</td><td>Relevant audience by branch, year, geography and technology interest; actual promotion package and conversions.</td></tr>
+      <tr><td>Bring in developer-tool sponsors and global builders</td><td><b>WeMakeDevs / Devpost</b></td><td>WMD emphasizes technical tool adoption and community execution; Devpost has public global hackathon discovery and paid marketing options.</td><td>Audience overlap, named distribution channels, guaranteed placements, sponsor activations and tracking.</td></tr>
+      <tr><td>Outsource much of event operations in India</td><td><b>HackIndia / Unstop managed service</b></td><td>Both describe end-to-end support in partner/employer contexts.</td><td>Scope, RACI, team size, SLA, deliverables, cost, prize liability and data access.</td></tr>
+      <tr><td>Run an open-source contribution challenge</td><td><b>WeMakeDevs</b></td><td>Its public positioning emphasizes merged PRs, repository usage and product adoption.</td><td>Whether event supports non-AI themes, code of conduct, review quality, repo ownership and contributor attribution.</td></tr>
+      <tr><td>Run a multi-round screening + hiring challenge</td><td><b>Unstop</b></td><td>Its assessments, proctoring and applicant tracking align closely with employer/talent pipelines.</td><td>Whether hiring-oriented proctoring and evaluation are appropriate and included for student event organizers.</td></tr>
+      <tr><td>Need detailed funnel and geographic reporting</td><td><b>Devpost</b>; Devfolio</td><td>Devpost documents five export categories; Devfolio documents application and judge-score reporting.</td><td>Exact CSV fields, PII access, consent, retention and free-plan feature scope.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card" style="margin-top:14px">
+    <h3>Proposed selection architecture</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 900 285" role="img" aria-label="Recommended combination of one system of record, a discovery channel, an optional partner and event owned website and Discord">
+        <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#6d8797" stroke-width="1.4"/></marker></defs>
+        <rect x="25" y="18" width="850" height="54" rx="11" fill="#10253c"/><text x="450" y="41" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">CYBER NEXUS EVENT CONTROL PLANE</text><text x="450" y="58" text-anchor="middle" fill="#d5e4eb" font-size="10">Official website · Discord · rules · support · event ownership</text>
+        <path d="M450 72 V100 M160 100 H740 M160 100 V119 M450 100 V119 M740 100 V119" fill="none" stroke="#6d8797" stroke-width="1.4" marker-end="url(#ar2)"/>
+        <rect x="35" y="121" width="250" height="86" rx="12" fill="#eaf1f9" stroke="#b7cce1"/><text x="160" y="148" text-anchor="middle" fill="#214f7e" font-size="12" font-weight="800">SYSTEM OF RECORD</text><text x="160" y="170" text-anchor="middle" fill="#1a3b5b" font-size="16" font-weight="800">Devfolio OR Devpost</text><text x="160" y="190" text-anchor="middle" fill="#536d83" font-size="10">Registrations · teams · submissions · judging</text>
+        <rect x="325" y="121" width="250" height="86" rx="12" fill="#fff4df" stroke="#e8d4aa"/><text x="450" y="148" text-anchor="middle" fill="#8b5a0e" font-size="12" font-weight="800">DISCOVERY CHANNEL</text><text x="450" y="170" text-anchor="middle" fill="#6f4a10" font-size="16" font-weight="800">Unstop</text><text x="450" y="190" text-anchor="middle" fill="#806c4a" font-size="10">Opportunity listing → canonical registration link</text>
+        <rect x="615" y="121" width="250" height="86" rx="12" fill="#f1ecf8" stroke="#d3c5e5"/><text x="740" y="148" text-anchor="middle" fill="#5e4388" font-size="12" font-weight="800">OPTIONAL PARTNER</text><text x="740" y="170" text-anchor="middle" fill="#4d3a70" font-size="16" font-weight="800">HackIndia OR WMD</text><text x="740" y="190" text-anchor="middle" fill="#776b88" font-size="10">Reach · mentors · sponsors · managed support</text>
+        <path d="M160 207 V232 H740 V207 M450 207 V232" stroke="#6d8797" stroke-width="1.4" fill="none"/><rect x="205" y="238" width="490" height="34" rx="9" fill="#e5f4f3" stroke="#b6dedd"/><text x="450" y="260" text-anchor="middle" fill="#17696d" font-size="12" font-weight="800">One canonical participant record and one final results dataset</text>
+      </svg>
+    </div>
+    <p class="small">This is an operating architecture recommendation, not a claim that the platforms integrate natively with each other. Cross-listing should route applicants to the canonical platform and avoid multiple independent registration databases.</p>
+  </div>
+</section>
+
+<section id="recommendation">
+  <div class="section-head"><div><div class="kicker">09 / Decision</div><h2>Recommendation and decision gates</h2></div><span class="tag ok">Recommended path</span></div>
+  <div class="card">
+    <h3>Recommended path: platform-first, partner-optional</h3>
+    <ol class="clean-list">
+      <li><strong>Run a live organizer demo/trial on Devfolio and Devpost.</strong> Use the exact same mock event configuration and compare participant, team, submission, judging and reporting workflows.</li>
+      <li><strong>Use Unstop as an India discovery/listing channel.</strong> Link its opportunity page to the selected canonical registration page. Only use it as the core platform if the test confirms project-style submission, team state handling, judge scoring and exports.</li>
+      <li><strong>Issue a short RFI to HackIndia and WeMakeDevs.</strong> Ask for a scoped proposal, named delivery team, marketing inventory, mentor/judge commitments, data ownership and pricing. Pick at most one partner initially unless there is a clear reason to split roles.</li>
+      <li><strong>Keep event ownership with Cyber Nexus/Woxsen.</strong> The event website, rulebook, communication, judging rubric, results and post-event report should remain accessible to the organizing institution even if a partner is involved.</li>
+    </ol>
+    <div class="callout"><strong>Provisional platform preference:</strong> Devfolio is the first trial for an India-based student-run technical event because the organiser workflow and judging system are explicitly documented. Devpost is a very strong alternative if the student-only licence applies and more advanced metrics, CSV exports and global project showcase are higher priorities. This is a desk-research recommendation; the hands-on trial may change it.</div>
+  </div>
+  <div class="card" style="margin-top:13px">
+    <h3>Decision gates — do not publish until each gate passes</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="d1"><label for="d1"><strong>Eligibility:</strong> organizer is accepted as a student organization; intended participant population complies with free-plan restrictions.</label></li>
+      <li><input type="checkbox" id="d2"><label for="d2"><strong>Commercials:</strong> written confirmation of platform charge, optional services, taxes, transaction fees and cancellation terms.</label></li>
+      <li><input type="checkbox" id="d3"><label for="d3"><strong>Workflow:</strong> tested registration, cross-college team formation, repository/video submission and deadline lock.</label></li>
+      <li><input type="checkbox" id="d4"><label for="d4"><strong>Judging:</strong> judges can be invited, assigned, score independently and export results without manual spreadsheet reconstruction.</label></li>
+      <li><input type="checkbox" id="d5"><label for="d5"><strong>Data:</strong> organizers can export all required records, control PII and document retention/deletion.</label></li>
+      <li><input type="checkbox" id="d6"><label for="d6"><strong>Legal:</strong> event rules, participant IP, project showcase permissions, prize terms and privacy notice are approved.</label></li>
+      <li><input type="checkbox" id="d7"><label for="d7"><strong>Operations:</strong> support contact, escalation path, event-day availability and incident process are confirmed.</label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="section-head"><div><div class="kicker">10 / Commercial assessment</div><h2>Cost model and hidden costs</h2></div></div>
+  <div class="card">
+    <p class="lead">Do not compare providers using only the visible platform fee. Compare the <strong>total cost to deliver one qualified project submission</strong>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Cost component</th><th>What to include</th><th>Questions for provider</th></tr></thead>
+      <tbody>
+        <tr><td>Platform / licence</td><td>Base event fee, student licence, number of events, duration, participant caps.</td><td>Is this event eligible for free student hosting? Is the event public or private? What feature limits apply?</td></tr>
+        <tr><td>Managed services</td><td>Project manager, rules writing, setup, participant support, event-day control room, analytics report.</td><td>Which deliverables are included, and which are add-ons? Who is accountable for each?</td></tr>
+        <tr><td>Marketing / reach</td><td>Homepage feature, newsletter, email campaigns, social posts, community promotion, paid ads.</td><td>How many placements, which audience segments, what dates, and what reporting evidence?</td></tr>
+        <tr><td>Mentors and judges</td><td>Honoraria, travel if applicable, scheduling, onboarding, conflict checks, certificates.</td><td>Are these sourced by provider or organizer? Are named judges guaranteed?</td></tr>
+        <tr><td>Prizes and fulfilment</td><td>Cash, hardware, cloud credits, shipping, tax/withholding, prize conversion fees.</td><td>Who pays, administers and reports prize fulfilment? Are credits usable in India?</td></tr>
+        <tr><td>Communication / community</td><td>Discord/Slack administration, moderation, email service, participant helpdesk.</td><td>Is support staffed during the event, in IST, and what is the response SLA?</td></tr>
+        <tr><td>Certificates / post-event</td><td>Certificate generation, verification IDs, project showcase, final report and data archive.</td><td>Can certificates be verified publicly? Can records be exported and retained by the institution?</td></tr>
+        <tr><td>Institution / compliance</td><td>Brand approvals, legal review, consent, privacy, accessibility and security review.</td><td>Do you provide a DPA, privacy notice template, rules template and incident notification process?</td></tr>
+      </tbody>
+    </table></div>
+    <h3 style="margin-top:18px">Commercial position from public evidence</h3>
+    <ul class="clean-list"><li><strong>Devfolio:</strong> student-run hackathons advertised as free; company/partner pricing is quote-based. Google Sheets sync is a documented paid feature. [S17, S25]</li><li><strong>Devpost:</strong> free only for verified student organizations hosting student-only events; company/community online events have a fee and optional managed service / marketing tiers. [S25–S27]</li><li><strong>Unstop:</strong> college/student organizers can publish unlimited opportunities free; paid organizational opportunities and enhanced services require discussion with sales. [S13–S15]</li><li><strong>HackIndia / WeMakeDevs:</strong> no standard organizer price list found; request proposals. Participant entry being free at an event does not establish that organizer services are free. [S01–S11]</li></ul>
+    <div class="note-box"><strong>Useful internal formula:</strong> Total Cost of Event (TCE) = platform + partner + promotion + prizes + mentors/judges + support + payment/tax/shipping + institution/compliance costs. Compare TCE ÷ qualified project submissions and TCE ÷ active builders, not TCE ÷ registrations.</div>
+  </div>
+</section>
+
+<section id="kpis">
+  <div class="section-head"><div><div class="kicker">11 / Measurement plan</div><h2>Metrics the hackathon itself should track</h2></div></div>
+  <div class="card">
+    <p>Platform reach metrics are not enough. Cyber Nexus should own an event measurement framework independent of the provider, so results can be compared across future editions.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Metric</th><th>Definition / formula</th><th>Why it matters</th><th>Source of truth</th></tr></thead>
+      <tbody>
+        <tr><td>Qualified registrations</td><td>Unique registered participants who satisfy eligibility and consent checks.</td><td>Measures relevant demand, excluding duplicates and ineligible entries.</td><td>Canonical registration export</td></tr>
+        <tr><td>Team formation rate</td><td>Registered participants attached to a valid team ÷ eligible registrants.</td><td>Shows whether team formation is a friction point.</td><td>Registration/team export</td></tr>
+        <tr><td>Attendance / check-in rate</td><td>Participants who check in or complete kickoff verification ÷ accepted registrants.</td><td>Separates sign-ups from actual engagement.</td><td>Platform check-in or verified attendance log</td></tr>
+        <tr><td>Submission conversion</td><td>Valid submitted projects ÷ eligible registrants (also track per team).</td><td>Core output metric; compare channels and reminders.</td><td>Project export</td></tr>
+        <tr><td>Qualified submission rate</td><td>Submissions passing rule/eligibility checks ÷ all submissions.</td><td>Measures quality of challenge design and participant guidance.</td><td>Screening checklist</td></tr>
+        <tr><td>Project completion quality</td><td>Share of submissions with working demo, reproducible setup, source repository and required documentation.</td><td>Measures engineering depth, not just submission volume.</td><td>Judging review</td></tr>
+        <tr><td>Judge coverage</td><td>Completed judge reviews ÷ expected judge reviews.</td><td>Prevents unreviewed submissions and hidden workload.</td><td>Judging export</td></tr>
+        <tr><td>Judging turnaround</td><td>Median time from submission close to final score completion.</td><td>Shows operational efficiency and judge load.</td><td>Platform timestamps / judge log</td></tr>
+        <tr><td>Score variance</td><td>Per-project standard deviation or range across judges.</td><td>Flags rubric ambiguity and inconsistent evaluation.</td><td>Raw judge scores</td></tr>
+        <tr><td>Channel conversion</td><td>Valid registrations or qualified submissions by UTM/referrer/channel.</td><td>Identifies which outreach sources are productive.</td><td>UTM + registration + project export</td></tr>
+        <tr><td>Cost per qualified submission</td><td>Total event cost ÷ qualified project submissions.</td><td>More useful than cost per registration for resource decisions.</td><td>Finance ledger + project export</td></tr>
+        <tr><td>Mentorship engagement</td><td>Sessions delivered, teams served, attendance and feedback.</td><td>Measures the value of mentors and partner support.</td><td>Mentor schedule and attendance log</td></tr>
+        <tr><td>Post-event outcomes</td><td>Projects continued, pilots, open-source contributions, internship/referral outcomes, follow-on collaborations.</td><td>Captures long-term value beyond the weekend.</td><td>Follow-up survey and project links</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="risk">
+  <div class="section-head"><div><div class="kicker">12 / Risk and controls</div><h2>Risk register</h2></div></div>
+  <div class="table-wrap"><table class="risk-table">
+    <thead><tr><th>Risk</th><th>Impact</th><th>Control / mitigation</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td>Multiple registration databases</td><td>Duplicate participants, inconsistent teams, missing consent and conflicting records.</td><td>One canonical registration endpoint; other platforms link out. Deduplicate by verified email and team IDs.</td><td>Platform lead</td></tr>
+      <tr><td>Unclear free-plan eligibility</td><td>Unexpected charges or event delisting.</td><td>Get written confirmation of organizer status, student-only rule, event format and included features before publishing.</td><td>Event director</td></tr>
+      <tr><td>Participant IP ambiguity</td><td>Disputes over ownership, publicity, sponsor reuse or licensing.</td><td>Publish plain-language IP terms; preserve participant ownership; define narrow display licence and sponsor rights separately.</td><td>Institution / legal</td></tr>
+      <tr><td>Personal data over-collection</td><td>Privacy exposure and participant complaints.</td><td>Collect only necessary data; explain purpose, recipients and retention; restrict organizer access; obtain appropriate consent.</td><td>Data owner</td></tr>
+      <tr><td>Submission fraud / recycled projects</td><td>Unfair judging and reputational damage.</td><td>Require public repo, timestamps, commit history, demo walkthrough and prior-work disclosure; define acceptable AI/code reuse.</td><td>Technical lead</td></tr>
+      <tr><td>Judging inconsistency</td><td>Disputes, weak winner confidence.</td><td>Use weighted rubric, judge calibration, at least two reviews per finalist, conflict-of-interest declaration and score audit.</td><td>Judging lead</td></tr>
+      <tr><td>Event-day support gap</td><td>Participants cannot submit, check in or receive help.</td><td>Named escalation contact, platform incident channel, test submission, offline backup export and documented contingency window.</td><td>Operations lead</td></tr>
+      <tr><td>Prize fulfilment ambiguity</td><td>Delayed or unfulfilled prizes, compliance issues.</td><td>Identify payer and fulfiller in writing; publish prize terms; verify cash/credit eligibility, currency, tax and delivery deadlines.</td><td>Finance / sponsor lead</td></tr>
+      <tr><td>Platform lock-in / missing exports</td><td>Institution cannot archive or audit event outcomes.</td><td>Require complete registrant/team/project/judge/result exports and a post-event data handover.</td><td>Platform lead</td></tr>
+      <tr><td>Cybersecurity challenge misuse</td><td>Unauthorized scanning, data access or disruption.</td><td>Use isolated labs and explicitly authorized targets; prohibit testing third-party systems; publish disclosure and incident rules.</td><td>Cybersecurity lead</td></tr>
+      <tr><td>Marketing claims do not convert</td><td>Low qualified submissions despite high reach numbers.</td><td>Ask for audience segmentation and prior conversion benchmarks; use UTM links and measure qualified submission, not reach alone.</td><td>Marketing lead</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="checklist">
+  <div class="section-head"><div><div class="kicker">13 / Hands-on due diligence</div><h2>Platform trial and verification checklist</h2></div></div>
+  <div class="card">
+    <p>Use this checklist during vendor demos or a sandbox test. It can be ticked directly in the browser. Items are not saved to a server.</p>
+    <div class="grid two">
+      <div><h3>A. Organizer setup</h3><ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">Create a draft event using the actual organizing entity and student email.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Confirm event verification steps, MoU/contract and expected approval time.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Set national online eligibility, event dates, timezone (IST), team cap and tracks.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Configure custom registration questions and consent text.</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Preview mobile and desktop pages; verify branding and event URL.</label></li>
+      </ul></div>
+      <div><h3>B. Participant journey</h3><ul class="checklist">
+        <li><input type="checkbox" id="c6"><label for="c6">Register an individual participant and a full team.</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7">Test joining by invite code, cross-college teams and team-member replacement.</label></li>
+        <li><input type="checkbox" id="c8"><label for="c8">Test waitlist, acceptance, rejection, RSVP and check-in states.</label></li>
+        <li><input type="checkbox" id="c9"><label for="c9">Test email announcements, reminders, bounce handling and timezone display.</label></li>
+        <li><input type="checkbox" id="c10"><label for="c10">Test helpdesk escalation from a participant account.</label></li>
+      </ul></div>
+      <div><h3>C. Submission and judging</h3><ul class="checklist">
+        <li><input type="checkbox" id="c11"><label for="c11">Submit repository URL, demo video, write-up, architecture and team details.</label></li>
+        <li><input type="checkbox" id="c12"><label for="c12">Test file size/type restrictions, drafts, edits and final submission lock.</label></li>
+        <li><input type="checkbox" id="c13"><label for="c13">Invite judges with separate accounts and assign projects without conflicts.</label></li>
+        <li><input type="checkbox" id="c14"><label for="c14">Apply weighted criteria, score comments, tie-breaks and sponsor-track awards.</label></li>
+        <li><input type="checkbox" id="c15"><label for="c15">Export raw scores and verify calculations before announcing results.</label></li>
+      </ul></div>
+      <div><h3>D. Data, security and close-out</h3><ul class="checklist">
+        <li><input type="checkbox" id="c16"><label for="c16">Export registrants, teams, submissions, judges, scores and result status as CSV.</label></li>
+        <li><input type="checkbox" id="c17"><label for="c17">Check PII redaction, role-based access and organizer permissions.</label></li>
+        <li><input type="checkbox" id="c18"><label for="c18">Obtain privacy, security, retention, deletion and data-sharing documentation.</label></li>
+        <li><input type="checkbox" id="c19"><label for="c19">Confirm IP, publicity licence, sponsor access and prize fulfilment terms.</label></li>
+        <li><input type="checkbox" id="c20"><label for="c20">Receive a sample final analytics report and a post-event data archive.</label></li>
+      </ul></div>
+    </div>
+    <div class="callout gold"><strong>Pass condition:</strong> no platform should be selected until the critical items in C and D pass. A polished event page is not sufficient evidence of operational readiness.</div>
+  </div>
+</section>
+
+<section id="rfi">
+  <div class="section-head"><div><div class="kicker">14 / Vendor due diligence</div><h2>Questions to send each provider</h2></div></div>
+  <div class="card">
+    <h3>Commercial and eligibility</h3>
+    <ol class="clean-list"><li>Can Cyber Nexus, operating under Woxsen University, host a national online student hackathon on your platform? What proof of organizer status is required?</li><li>Is the event eligible for a free student/community plan? Does “student-only” apply to every participant, all organizers, or both?</li><li>What is the full itemized price, including base platform, optional support, marketing, participant caps, payment fees, GST/tax, refunds and cancellation?</li><li>Are any features essential to project-style hackathons paid add-ons (Google Sheets sync, data exports, judge tools, custom fields, messaging or analytics)?</li></ol>
+    <h3>Product workflow</h3>
+    <ol class="clean-list"><li>Can you demonstrate team formation, cross-institution teams, solo participation, invitation codes, team changes, waitlists and check-in?</li><li>Can the submission form require a public Git repository, demo video, project write-up, architecture diagram, deployment URL and AI/tool disclosure?</li><li>Can organizers enforce one project per team and lock submissions at a fixed IST timestamp?</li><li>Can judges be assigned to specific projects, use weighted criteria, enter comments, declare conflicts and export scores?</li><li>Can sponsor tracks use separate judging panels and prize categories?</li></ol>
+    <h3>Distribution and partner delivery</h3>
+    <ol class="clean-list"><li>What specific promotion is included: newsletter, email, community posts, social posts, featured listing, partner institutions or direct outreach?</li><li>Can you provide anonymized performance data from comparable online student hackathons: reach, unique applicants, eligible applicants, teams, submissions and conversion?</li><li>For managed partnerships, who owns programme design, rulebook, participant support, mentor onboarding, judging, results and prize fulfilment?</li><li>Can you commit named contacts, response times, event-day coverage and escalation arrangements?</li></ol>
+    <h3>Data, legal and security</h3>
+    <ol class="clean-list"><li>Who is the data controller/processor for registration information? Which subprocessors receive participant data?</li><li>What fields can organizers export, including team members, institution, consent, project files/URLs, scores, judge comments and timestamps?</li><li>How long is data retained after the event, how can it be deleted, and can Woxsen retain a complete event archive?</li><li>Do you provide a DPA, security overview, incident-response contact, backup policy and uptime/support commitments?</li><li>Who owns submitted projects and what licence does the platform, partner or sponsor receive to display or reuse them?</li></ol>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="section-head"><div><div class="kicker">15 / Source register</div><h2>Official sources and verification trail</h2></div></div>
+  <div class="card">
+    <p>The links below are the primary evidence base used in this report. All were reviewed for this research snapshot on 18 December 2026. Dynamic pages and pricing can change; verify again before committing.</p>
+    <ol class="source-list">
+      <li><a href="https://hackindia.org/" target="_blank" rel="noopener">HackIndia — homepage and published ecosystem metrics</a><span class="desc">Builders, college, city, event and project claims; current event listings.</span></li>
+      <li><a href="https://hackindia.org/about" target="_blank" rel="noopener">HackIndia — About</a><span class="desc">56K+ builders, 3.1M+ developer reach, 5,000 colleges, 350 hackathons, 52+ cities; organizer and programme model.</span></li>
+      <li><a href="https://hackindia.org/how-it-works" target="_blank" rel="noopener">HackIndia — How it works</a><span class="desc">Registration/team flow, challenge definition, reach, mentorship, judging and event timeline.</span></li>
+      <li><a href="https://hackindia.org/colleges" target="_blank" rel="noopener">HackIndia — For Colleges</a><span class="desc">College partnership, campus programme and end-to-end support positioning.</span></li>
+      <li><a href="https://hackindia.org/terms" target="_blank" rel="noopener">HackIndia — Terms of Service</a><span class="desc">Eligibility, attendance, team size and participant project IP / promotional licence.</span></li>
+      <li><a href="https://hackindia.org/2026/ai-agents-hackathon" target="_blank" rel="noopener">HackIndia — AI Agents Hackathon 2026</a><span class="desc">Example of GitHub-based submission, demo video, project documentation and live final presentation.</span></li>
+      <li><a href="https://www.wemakedevs.org/" target="_blank" rel="noopener">WeMakeDevs — homepage and partner programme</a><span class="desc">Community, geography, event partner proposition, open-source impact and partner claims.</span></li>
+      <li><a href="https://www.wemakedevs.org/sign-up" target="_blank" rel="noopener">WeMakeDevs — account registration</a><span class="desc">Account flow and 200K+ member claim.</span></li>
+      <li><a href="https://www.wemakedevs.org/aws/winter" target="_blank" rel="noopener">WeMakeDevs — Winter Hacks (Bharat Builds Tour)</a><span class="desc">Current example of four-day, online, India-wide student hackathon; team size, free entry, AWS collaboration and prize structure.</span></li>
+      <li><a href="https://www.wemakedevs.org/aws/winter/rules" target="_blank" rel="noopener">WeMakeDevs — Winter Hacks rules</a><span class="desc">Eligibility, verification, teams, submission evidence, judging and rights.</span></li>
+      <li><a href="https://archive.wemakedevs.org/hackathons/futurestack25" target="_blank" rel="noopener">WeMakeDevs — FutureStack 2025 archive</a><span class="desc">Past event / partner evidence and Cerebras testimonial describing 5,500+ participants and 7,000+ API signups.</span></li>
+      <li><a href="https://unstop.com/about/amp" target="_blank" rel="noopener">Unstop — About</a><span class="desc">Student/fresher marketplace positioning and 32M+ community claim.</span></li>
+      <li><a href="https://unstop.com/faq/organizers/General" target="_blank" rel="noopener">Unstop — Organizer FAQ</a><span class="desc">Opportunity publishing flow, microsite, rounds/stages, public approval and free college/student listings.</span></li>
+      <li><a href="https://unstop.com/blog/organizing-a-hackathon-on-unstop" target="_blank" rel="noopener">Unstop — How to Organize a Hackathon</a><span class="desc">Employer-oriented hackathon microsite, targeting, assessments, analytics and support claims.</span></li>
+      <li><a href="https://unstop.com/blog/guide-to-organizing-coding-assessment" target="_blank" rel="noopener">Unstop — Coding Assessment Organizer Guide</a><span class="desc">Microsite, round types, external rounds, coding settings, evaluation and result declaration.</span></li>
+      <li><a href="https://devfolio.co/" target="_blank" rel="noopener">Devfolio — homepage</a><span class="desc">950K+ builders, 80K+ projects and 1,500+ hackathon claims; student community proposition.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/set-up-your-first-hackathon-on-devfolio" target="_blank" rel="noopener">Devfolio — Set up your first hackathon</a><span class="desc">Student/community and company setup, event verification and pricing contact.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/setting-up-a-hackathon-for-universities" target="_blank" rel="noopener">Devfolio — University setup</a><span class="desc">University organizer setup, Discord, MoU, branding and verification.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/participating-in-hackathons/hackathon-modes" target="_blank" rel="noopener">Devfolio — Hackathon modes</a><span class="desc">Online, online with application review and offline participation modes.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/organizer-dashboard" target="_blank" rel="noopener">Devfolio — Organizer dashboard</a><span class="desc">Active, past and draft hackathon views and organizer dashboard structure.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/organizer-dashboard/overview-tab" target="_blank" rel="noopener">Devfolio — Overview tab</a><span class="desc">Daily application/project stats and demographic/academic insights.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/organizer-dashboard/projects-tab" target="_blank" rel="noopener">Devfolio — Projects tab</a><span class="desc">Project search, status filters and CSV project export.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/organizer-judging" target="_blank" rel="noopener">Devfolio — Organizer judging</a><span class="desc">Online/offline/sponsor modes, judges, duration, allotment, judging stats and project-score CSV.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/organizer-dashboard/emails-tab" target="_blank" rel="noopener">Devfolio — Emails tab</a><span class="desc">Announcements, templates, reminders, email preview and test.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/organizer-dashboard/review-tab" target="_blank" rel="noopener">Devfolio — Review tab</a><span class="desc">Applicant statuses, filters and paid Google Sheets sync.</span></li>
+      <li><a href="https://help.devpost.com/article/127-how-do-i-create-a-hackathon" target="_blank" rel="noopener">Devpost — How to create a hackathon</a><span class="desc">Free student-only online/in-person event conditions; company online platform fee and services.</span></li>
+      <li><a href="https://info.devpost.com/faqs-organizers" target="_blank" rel="noopener">Devpost — Organizer FAQ</a><span class="desc">Platform workflow, managed services, pricing tiers, virtual events, online event duration and reporting.</span></li>
+      <li><a href="https://info.devpost.com/product/public-hackathons" target="_blank" rel="noopener">Devpost — Public hackathon product</a><span class="desc">Builder reach claims, feature overview, conversion claim, marketing and service levels.</span></li>
+      <li><a href="https://help.devpost.com/article/96-metrics-and-reports" target="_blank" rel="noopener">Devpost — Metrics and reports</a><span class="desc">Exportable project, registrant, country, conversion and progress reporting; PII settings.</span></li>
+      <li><a href="https://help.devpost.com/article/100-metrics-export-progress-data" target="_blank" rel="noopener">Devpost — Export progress data</a><span class="desc">Registration/submission, country, UTM conversion and initial-referrer conversion.</span></li>
+      <li><a href="https://help.devpost.com/article/307-how-hackathons-on-devpost-work" target="_blank" rel="noopener">Devpost — How hackathons work</a><span class="desc">Distinction between Devpost-managed and independently organized events; organizer responsibilities.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/participating-in-hackathons/online-hackathons" target="_blank" rel="noopener">Devfolio — Applying to online hackathons</a><span class="desc">Application dashboard, team changes and participant submission lifecycle.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/participating-in-hackathons/create-join-a-team" target="_blank" rel="noopener">Devfolio — Create or join a team</a><span class="desc">Team formation flow, invite code and mode-specific rules.</span></li>
+      <li><a href="https://guide.devfolio.co/docs/guide/participating-in-hackathons/project-submission" target="_blank" rel="noopener">Devfolio — Project submission</a><span class="desc">Project editor, submission ownership and team-admin submission rules.</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="card">
+  <h3>Closing note</h3>
+  <p>This report is intended to narrow the field and structure the next round of validation. The correct final choice should be based on a live workflow test, written commercial confirmation and an institution-approved rulebook — not headline audience metrics alone.</p>
+  <p class="disclaimer">Prepared as a research and planning document. Provider metrics are attributed claims, not independently audited figures. “Not publicly documented” does not imply a capability is unavailable. No vendor quote, account-level feature entitlement, contract, or technical security assessment has been received for this report.</p>
+</div>
+</main>
+</div>
+<footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>Virtual Hackathon Platform Research · Cyber Nexus planning draft</span><span>Research snapshot: 18 Dec 2026 · Version 1.0</span></div></footer>
+<script>
+function filterMatrix(){
+  const q=(document.getElementById('matrixSearch').value||'').toLowerCase().trim();
+  document.querySelectorAll('#masterMatrix tbody tr').forEach(row=>{
+    row.style.display=!q||row.innerText.toLowerCase().includes(q)?'':'none';
+  });
+}
+document.getElementById('matrixSearch').addEventListener('input',filterMatrix);
+// Checklists are intentionally local to this open document; no data is uploaded.
+</script>
+</body>
+</html>
